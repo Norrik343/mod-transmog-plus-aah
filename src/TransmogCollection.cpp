@@ -1,4 +1,6 @@
 #include "Transmog.h"
+#include "TransmogAddonProtocol.h"
+#include "Chat.h"
 
 // Keep one shared collection cache per account while logged-in players reference it.
 // Load one account cache and reuse it for all characters from that account.
@@ -54,4 +56,34 @@ bool Transmog::AddCollectedAppearance(uint32 accountId, uint32 itemId)
 
     auto result = accountIt->second.insert(itemId);
     return result.second;
+}
+
+// AaH: armor and weapons that aren't on the module's never-transmog list (rings, trinkets,
+// necks, bags, ...) - the same rule the equip unlock always used.
+bool Transmog::IsCollectable(ItemTemplate const* proto)
+{
+    return proto && (proto->Class == ITEM_CLASS_ARMOR || proto->Class == ITEM_CLASS_WEAPON)
+        && !TransmogRules_CanNeverTransmog(proto);
+}
+
+// AaH: shared by the equip unlock, Witness to Glory and quest choices.
+bool Transmog::CollectAppearance(Player* player, uint32 itemId, bool notify)
+{
+    if (!player || !player->GetSession())
+        return false;
+    if (!IsCollectable(sObjectMgr->GetItemTemplate(itemId)))
+        return false;
+
+    uint32 const accountId = player->GetSession()->GetAccountId();
+    LoadCollectionForAccount(accountId);
+    if (!AddCollectedAppearance(accountId, itemId))
+        return false;
+
+    CharacterDatabase.Execute("INSERT IGNORE INTO mod_transmog_plus_appearances (account_id, item_template_id) VALUES ({}, {})", accountId, itemId);
+    if (notify)
+    {
+        TransmogAddon::SendCollectionUpdated(player, itemId);
+        ChatHandler(player->GetSession()).PSendSysMessage("{} {}", Transmog::GetItemLink(itemId, player->GetSession()), Tstr(player->GetSession(), LANG_TRANSMOG_APPEARANCE_ADDED));
+    }
+    return true;
 }

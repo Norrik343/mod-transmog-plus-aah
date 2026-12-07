@@ -110,6 +110,18 @@ public:
     bool IgnoreReqEvent;
     bool IgnoreReqStats;
 
+    // AaH fork (2026-12-04): extra ways to collect appearances, all off by default.
+    // WitnessSpell: characters who know this spell collect the appearances of everything a
+    // dungeon or raid boss drops when they're within loot range of the kill, whoever loots
+    // (Paragon perk Witness to Glory: 343014). QuestChoices: completing a quest collects every
+    // reward it offered to choose from; QuestChoicesBacklog: once per character, at login,
+    // the same for quests completed before the setting was on.
+    uint32 WitnessSpell;
+    bool WitnessBindOnEquip;    // P7b.1: also bind-on-equip / unbound items (default off: bind on pickup only)
+    bool WitnessWorldBosses;    // P7b.1: world bosses in the open world too (default on)
+    bool QuestChoices;
+    bool QuestChoicesBacklog;
+
     // Account appearance data is shared while logged-in characters reference it.
     std::unordered_map<uint32, std::unordered_set<uint32>> collectionCache;
     std::unordered_map<uint32, uint32> collectionRefCounts;
@@ -123,6 +135,11 @@ public:
     void LoadCollectionForAccount(uint32 accountId);
     void UnrefCollectionForAccount(uint32 accountId);
     bool AddCollectedAppearance(uint32 accountId, uint32 itemId);
+    // AaH: the one path for a new appearance (equip, boss loot, quest choices): checks that the
+    // item can be collected at all, adds it to the account (cache + table) and, with notify,
+    // sends the addon update and the "appearance added" line. True when it was new.
+    bool CollectAppearance(Player* player, uint32 itemId, bool notify);
+    static bool IsCollectable(ItemTemplate const* proto);
     uint32 GetAppearanceCost(uint32 fakeEntry) const;
     // Gossip and addon adapters use one server-side mutation path.
     TransmogApplyResult ApplyAppearance(Player* player, uint8 slot, uint32 fakeEntry);

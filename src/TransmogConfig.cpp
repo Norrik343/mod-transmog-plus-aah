@@ -44,4 +44,11 @@ void Transmog::LoadConfig()
     IgnoreReqSpell = sConfigMgr->GetOption<bool>("Transmog.IgnoreReqSpell", false);
     IgnoreReqEvent = sConfigMgr->GetOption<bool>("Transmog.IgnoreReqEvent", false);
     IgnoreReqStats = sConfigMgr->GetOption<bool>("Transmog.IgnoreReqStats", false);
+
+    // AaH fork (2026-12-04)
+    WitnessSpell = sConfigMgr->GetOption<uint32>("Transmog.WitnessSpell", 0);
+    WitnessBindOnEquip = sConfigMgr->GetOption<bool>("Transmog.Witness.BindOnEquip", false);
+    WitnessWorldBosses = sConfigMgr->GetOption<bool>("Transmog.Witness.WorldBosses", true);
+    QuestChoices = sConfigMgr->GetOption<bool>("Transmog.QuestChoices.Enable", false);
+    QuestChoicesBacklog = sConfigMgr->GetOption<bool>("Transmog.QuestChoices.Backlog", true);
 }

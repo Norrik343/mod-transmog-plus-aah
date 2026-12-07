@@ -144,3 +144,44 @@ Transmog.IgnoreReqEvent = 0
 Transmog.IgnoreReqStats = 0
 
 ###################################################################################################
+
+#
+###################################################################################################
+#    AZEROTH AT HOME (fork Norrik343/mod-transmog-plus-aah, 2026-12-04)
+#
+#    Transmog.WitnessSpell
+#        Description: Characters who know this spell collect the appearance of every armor and
+#                     weapon item a dungeon or raid boss drops (or a chest inside a dungeon or
+#                     raid holds) when they're within loot range of the kill, whoever loots it.
+#                     One collection per account. Used by mod-paragon-aah's perk Witness to
+#                     Glory: set 343014. 0 = off. Inside dungeons and raids everyone in the
+#                     instance counts (dead characters by their corpse).
+#        Default:     0
+#
+#    Transmog.Witness.BindOnEquip
+#        Description: With WitnessSpell set: also collect boss loot that doesn't bind on pickup
+#                     (bind on equip, bind on use, unbound). Off: bind-on-pickup items only.
+#        Default:     0
+#
+#    Transmog.Witness.WorldBosses
+#        Description: With WitnessSpell set: world bosses in the open world count too (within
+#                     the core's group range, MaxGroupXPDistance). Inside dungeons and raids every
+#                     boss always counts.
+#        Default:     1
+#
+#    Transmog.QuestChoices.Enable
+#        Description: Completing a quest collects the appearance of every reward it offered to
+#                     choose from (armor and weapons; the one taken too). For everyone.
+#        Default:     0
+#
+#    Transmog.QuestChoices.Backlog
+#        Description: With QuestChoices on: once per character, at login, also collect the
+#                     choice rewards of quests it completed earlier (one chat line with the count;
+#                     table mod_transmog_plus_quest_backlog remembers who is done).
+#        Default:     1
+
+Transmog.WitnessSpell = 0
+Transmog.Witness.BindOnEquip = 0
+Transmog.Witness.WorldBosses = 1
+Transmog.QuestChoices.Enable = 0
+Transmog.QuestChoices.Backlog = 1

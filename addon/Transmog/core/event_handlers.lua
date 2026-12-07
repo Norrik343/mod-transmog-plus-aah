@@ -83,6 +83,12 @@ Transmog:SetScript("OnEvent", function()
 				twfdebug("CHAT_MSG_ADDON " .. arg2)
 				local message = arg2
 
+				-- AaH fork (2026-12-06): Sets tab replies are handled in ui/aah_collection_ui.lua.
+				-- Skip them here so a set name can't match one of the substring checks below.
+				if string.sub(message, 1, 4) == "Set:" or string.sub(message, 1, 4) == "Sets" then
+					return
+				end
+
 				if TransmogFrame_Find(message, "Open", 1, true) then
 					-- Server requests the transmog UI to open.
 					Transmog.serverRequestsOverlay = true

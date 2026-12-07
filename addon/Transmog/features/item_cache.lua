@@ -1,5 +1,9 @@
 local Transmog = _G.Transmog
 local TransmogFrame_Find = string.find
+
+-- Hidden tooltip used only to make the client load item data (see cacheItem).
+Transmog.cacheTooltip = CreateFrame("GameTooltip", "TransmogCacheTooltip", nil, "GameTooltipTemplate")
+Transmog.cacheTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
 local TransmogFrame_ToNumber = tonumber
 
 -- Checks whether the player's currently equipped items differ from last known state.
@@ -63,6 +67,10 @@ function Transmog:cacheItem(linkOrID)
         end
     end
 
-    GameTooltip:SetHyperlink(linkOrID)
+    -- AaH fork (2026-12-06): load the item through a hidden tooltip of our own. The original used
+    -- GameTooltip, which replaced whatever tooltip the player was looking at and fired every
+    -- tooltip hook (including the collection marker's) for each item being cached.
+    Transmog.cacheTooltip:SetOwner(WorldFrame, "ANCHOR_NONE")
+    Transmog.cacheTooltip:SetHyperlink(linkOrID)
 
 end

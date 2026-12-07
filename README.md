@@ -52,3 +52,11 @@ All prices, quality restrictions, type rules, and requirement ignores are config
 ## License
 
 GNU Affero General Public License v3 -- see `LICENSE`.
+
+## AaH fork additions (Norrik343/mod-transmog-plus-aah)
+
+Changes in this fork, all off or identical to upstream unless configured:
+
+- **Witness to Glory** (`Transmog.WitnessSpell`, `Transmog.Witness.BindOnEquip`, `Transmog.Witness.WorldBosses`): boss loot is collected for characters that know the named spell (used by the Azeroth at Home Paragon module).
+- **Quest choice rewards** (`Transmog.QuestChoices.Enable`, `Transmog.QuestChoices.Backlog`): every choice reward of a completed quest is collected, with a once-per-character backlog.
+- **Addon (T1, T1.1, T1.2):** a Sets tab (item sets with at least one collected piece, built from the item data and split into versions by the word in front of the piece names (Sanctified, Savage, Valorous) and Heroic, counted per slot; hover lists collected and missing pieces; click puts the collected pieces the character can use on the preview), rarity check boxes, a search box (item name or ID; set name, piece name or piece ID), the Collected bar above the character preview, and a fix for the "Appearance not collected" tooltip line disappearing on bag and character tooltips. The Sets tab needs this fork's server side (`GetSets` addon request); the other addon changes work with upstream servers too.

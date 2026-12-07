@@ -178,6 +178,7 @@ bool TransmogRules_IsAllowed(uint32 entry);
 bool TransmogRules_IsValidOffhandArmor(uint32 subClass, uint32 invType);
 bool TransmogRules_IsTieredArmorSubclass(uint32 subClass);
 bool TransmogRules_TierAvailable(Player const* player, uint32 tier);
+bool TransmogRules_GetHighestArmorTier(Player const* player, uint32& highest);
 bool TransmogRules_IsRangedWeapon(uint32 itemClass, uint32 subClass);
 bool TransmogRules_CanNeverTransmog(ItemTemplate const* proto);
 bool TransmogRules_IsItemTransmogrifiable(Player const* player, ItemTemplate const* proto);

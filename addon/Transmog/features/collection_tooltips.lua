@@ -8,9 +8,12 @@ local STATUS_UNCOLLECTED = 2
 local STATUS_INELIGIBLE = 3
 
 -- Keep tooltip results for the current session and avoid duplicate requests while waiting.
+-- AaH fork (2026-12-06): pendingByItem holds the time of the request, so an item whose reply
+-- never arrived is asked again after PENDING_RETRY seconds instead of staying blank.
 local statusByItem = {}
 local pendingByItem = {}
 local hookedTooltips = {}
+local PENDING_RETRY = 3
 
 -- Extract the template entry from a standard WotLK item hyperlink.
 local function getItemId(link)
@@ -43,11 +46,16 @@ end
 
 -- Ask the server only when this item has no cached result and no request is pending.
 local function requestStatus(itemId)
-    if not itemId or statusByItem[itemId] ~= nil or pendingByItem[itemId] then
+    if not itemId or statusByItem[itemId] ~= nil then
         return
     end
 
-    pendingByItem[itemId] = true
+    local sentAt = pendingByItem[itemId]
+    if sentAt and (GetTime() - sentAt) < PENDING_RETRY then
+        return
+    end
+
+    pendingByItem[itemId] = GetTime()
     SendAddonMessage(PREFIX, "GetCollectionStatus:" .. itemId, "WHISPER", UnitName("player"))
 end
 
@@ -58,6 +66,10 @@ local function updateTooltip(tooltip)
         return
     end
 
+    -- AaH fork (2026-12-06): the OnTooltipSetItem hook clears TransmogCollectionLineAdded before
+    -- calling this, because a rebuilt tooltip has lost the line (bag and character-pane tooltips
+    -- rebuild several times a second). A second call for the same, unrebuilt tooltip (the
+    -- SetItemRef hook after a chat link) must not add the line again (T1.1).
     if tooltip.TransmogCollectionItemId == itemId and tooltip.TransmogCollectionLineAdded then
         return
     end
@@ -120,6 +132,7 @@ local function hookTooltip(tooltip)
 
     hookedTooltips[tooltip] = true
     tooltip:HookScript("OnTooltipSetItem", function(self)
+        self.TransmogCollectionLineAdded = nil
         updateTooltip(self)
     end)
     tooltip:HookScript("OnHide", function(self)
@@ -141,22 +154,27 @@ hooksecurefunc("SetItemRef", function(link)
     end
 end)
 
-for _, tooltipName in ipairs({
-    "GameTooltip",
-    "ItemRefTooltip",
-    "ShoppingTooltip1",
-    "ShoppingTooltip2",
-    "ShoppingTooltip3",
-    "ItemRefShoppingTooltip1",
-    "ItemRefShoppingTooltip2",
-    "ItemRefShoppingTooltip3"
-}) do
-    hookTooltip(_G[tooltipName])
+-- AaH fork (2026-12-06): hook once every addon has loaded (PLAYER_LOGIN), so an addon that
+-- loads later and replaces a tooltip's scripts can't remove the hook.
+local function hookAllTooltips()
+    for _, tooltipName in ipairs({
+        "GameTooltip",
+        "ItemRefTooltip",
+        "ShoppingTooltip1",
+        "ShoppingTooltip2",
+        "ShoppingTooltip3",
+        "ItemRefShoppingTooltip1",
+        "ItemRefShoppingTooltip2",
+        "ItemRefShoppingTooltip3"
+    }) do
+        hookTooltip(_G[tooltipName])
+    end
 end
 
 -- Receive server responses and clear transient state when the character or equipment changes.
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("CHAT_MSG_ADDON")
+frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 if RegisterAddonMessagePrefix then
@@ -164,7 +182,9 @@ if RegisterAddonMessagePrefix then
 end
 
 frame:SetScript("OnEvent", function(_, event, arg1, arg2)
-    if event == "CHAT_MSG_ADDON" then
+    if event == "PLAYER_LOGIN" then
+        hookAllTooltips()
+    elseif event == "CHAT_MSG_ADDON" then
         if arg1 ~= PREFIX then
             return
         end
@@ -173,6 +193,7 @@ frame:SetScript("OnEvent", function(_, event, arg1, arg2)
             handleCollectionStatus(arg2)
         elseif string.sub(arg2, 1, 18) == "CollectionUpdated:" then
             handleCollectionUpdated(arg2)
+            Transmog.setsDirty = true
         end
     elseif event == "PLAYER_ENTERING_WORLD" or event == "PLAYER_EQUIPMENT_CHANGED" then
         statusByItem = {}

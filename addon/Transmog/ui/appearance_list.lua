@@ -126,12 +126,16 @@ function Transmog:renderAvailableTransmogs(slot, itemClass)
         TransmogFrameNoTransmogs:Show()
     end
 
+    -- AaH fork (2026-12-06): rarity check boxes and the search box (ui/aah_collection_ui.lua).
+    local list = self:FilteredItemList(self.availableTransmogItems[slot] and self.availableTransmogItems[slot][itemClass])
+    self:ShowNoMatches(self:tableSize(self.transmogDataFromServer[slot][itemClass]) > 0 and #list == 0)
+
     local index = 0
     local row = 0
     local col = 0
     local itemIndex = 1
 
-    for _, item in ipairs(self.availableTransmogItems[slot][itemClass]) do
+    for _, item in ipairs(list) do
 
         if index >= (self.currentPage - 1) * self.ipp and index < self.currentPage * self.ipp then
 
@@ -380,7 +384,7 @@ function Transmog:renderAvailableTransmogs(slot, itemClass)
         index = index + 1
     end
 
-    self.totalPages = self:ceil(self:tableSize(self.availableTransmogItems[slot][itemClass]) / self.ipp)
+    self.totalPages = math.max(1, self:ceil(#list / self.ipp))
 
     TransmogFramePageText:SetText("Page " .. self.currentPage .. "/" .. self.totalPages)
 
@@ -390,7 +394,7 @@ function Transmog:renderAvailableTransmogs(slot, itemClass)
         TransmogFrameLeftArrow:Enable()
     end
 
-    if self.currentPage == self.totalPages or self:tableSize(self.availableTransmogItems[slot][itemClass]) < self.ipp then
+    if self.currentPage >= self.totalPages or #list < self.ipp then
         TransmogFrameRightArrow:Disable()
     else
         TransmogFrameRightArrow:Enable()

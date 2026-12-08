@@ -1,0 +1,376 @@
+#include "Transmog.h"
+#include "TransmogAddonProtocol.h"
+#include "Chat.h"
+#include "Log.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
+#include <algorithm>
+
+// AaH fork (2026-12-07, store S1): the transmog store.
+//
+// World tables (data/sql/world/mod_transmog_plus_aah_store.sql):
+//   mod_transmog_plus_store       one row per store entry: section (1 weapons, 2 armor,
+//                                 3 ensembles, 4 rewards), name, price in transmog points, icon
+//                                 item, the Ensemble item that unlocks it (rewards), the Paragon
+//                                 level whose reward unlocks it (rewards), a category label and
+//                                 a sort number
+//   mod_transmog_plus_store_item  the item appearances each entry unlocks
+// Characters table: mod_transmog_plus_store_spent (points spent per account).
+//
+// Points: Transmog.Store.PointsTable names a characters-database table with the columns
+// `account` and `earned` (mod-paragon-aah: paragon_transmog_points). This module only reads it;
+// the balance is earned minus spent. Nothing here calls another module.
+//
+// Addon protocol (prefix "transmog"):
+//   GetStore        -> StoreBegin:<balance>:<hasPoints>:<storeOn>
+//                      StoreEntry:<id>:<section>:<price>:<iconItem>:<rewardLevel>:<flags>:
+//                                 <classMask>:<armorType>:<faction>:<item,item,...>:<category>:<name>
+//                         flags: 1 owned (every piece collected), 2 usable by this character
+//                      StoreEnd:<count>
+//   GetStorePoints  -> StorePoints:<balance>:<hasPoints>
+//   StoreBuy:<id>   -> StoreBought:<id> or StoreBuyFailed:<id>, then StorePoints
+// Chat lines: "Ensemble: <name> has been added to your collection." (ensembles, rewards via the
+// Ensemble item) or "<name> has been added to your collection." (weapons, armor). S1.1: colon.
+
+namespace
+{
+    constexpr uint32 ALLIANCE_RACES = 0x44D;   // human, dwarf, night elf, gnome, draenei
+    constexpr uint32 HORDE_RACES = 0x2B2;      // orc, undead, tauren, troll, blood elf
+    constexpr uint32 ALL_CLASSES = 0x5FF;      // the ten 3.3.5 classes
+
+    std::string Clean(std::string text)
+    {
+        std::replace(text.begin(), text.end(), ':', '-');
+        std::replace(text.begin(), text.end(), '\t', ' ');
+        return text;
+    }
+
+    std::string AddedLine(Transmog::StoreEntry const& entry)
+    {
+        if (entry.section == 3 || entry.section == 4)
+            return "Ensemble: " + entry.name + " has been added to your collection.";
+        return entry.name + " has been added to your collection.";
+    }
+}
+
+void Transmog::LoadStore()
+{
+    storeEntries.clear();
+    storeIndexById.clear();
+    storeIndexByEnsembleItem.clear();
+
+    QueryResult result = WorldDatabase.Query("SELECT id, section, name, price, icon_item, ensemble_item, reward_level, category, sort "
+                                             "FROM mod_transmog_plus_store ORDER BY section, sort, id");
+    if (!result)
+    {
+        LOG_INFO("module", "Transmog store: no entries.");
+        return;
+    }
+
+    do
+    {
+        Field* fields = result->Fetch();
+        StoreEntry entry;
+        entry.id = fields[0].Get<uint32>();
+        entry.section = fields[1].Get<uint8>();
+        entry.name = fields[2].Get<std::string>();
+        entry.price = fields[3].Get<uint32>();
+        entry.iconItem = fields[4].Get<uint32>();
+        entry.ensembleItem = fields[5].Get<uint32>();
+        entry.rewardLevel = fields[6].Get<uint32>();
+        entry.category = Clean(fields[7].Get<std::string>());
+        entry.sort = fields[8].Get<uint32>();
+        if (entry.section < 1 || entry.section > 4)
+        {
+            LOG_ERROR("module", "Transmog store: entry {} has section {} (1-4); skipped.", entry.id, entry.section);
+            continue;
+        }
+        storeIndexById[entry.id] = storeEntries.size();
+        storeEntries.push_back(std::move(entry));
+    } while (result->NextRow());
+
+    if (QueryResult items = WorldDatabase.Query("SELECT store_id, item_id FROM mod_transmog_plus_store_item ORDER BY store_id, item_id"))
+    {
+        do
+        {
+            uint32 storeId = (*items)[0].Get<uint32>();
+            uint32 itemId = (*items)[1].Get<uint32>();
+            auto it = storeIndexById.find(storeId);
+            if (it == storeIndexById.end())
+                continue;
+            if (!IsCollectable(sObjectMgr->GetItemTemplate(itemId)))
+            {
+                LOG_ERROR("module", "Transmog store: entry {} lists item {}, which doesn't exist or can't be collected; skipped.", storeId, itemId);
+                continue;
+            }
+            storeEntries[it->second].items.push_back(itemId);
+        } while (items->NextRow());
+    }
+
+    uint32 ensembles = 0;
+    for (size_t i = 0; i < storeEntries.size(); ++i)
+    {
+        StoreEntry& entry = storeEntries[i];
+        uint32 classMask = ALL_CLASSES;
+        uint32 raceMask = 0xFFFFFFFF;
+        uint8 armorType = 0;
+        bool mixed = false;
+        for (uint32 itemId : entry.items)
+        {
+            ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+            uint32 allowClass = proto->AllowableClass ? uint32(proto->AllowableClass) : ALL_CLASSES;
+            uint32 allowRace = proto->AllowableRace ? uint32(proto->AllowableRace) : 0xFFFFFFFF;
+            classMask &= allowClass;
+            raceMask &= allowRace;
+            if (proto->Class == ITEM_CLASS_ARMOR && TransmogRules_IsTieredArmorSubclass(proto->SubClass) && proto->InventoryType != INVTYPE_CLOAK)
+            {
+                if (armorType && armorType != proto->SubClass)
+                    mixed = true;
+                armorType = proto->SubClass;
+            }
+        }
+        entry.armorType = mixed ? 0 : armorType;
+        entry.classMask = (classMask & ALL_CLASSES) == ALL_CLASSES ? 0 : (classMask & ALL_CLASSES);
+        bool alliance = raceMask & ALLIANCE_RACES;
+        bool horde = raceMask & HORDE_RACES;
+        entry.faction = (alliance && !horde) ? 1 : ((horde && !alliance) ? 2 : 0);
+        if (!entry.iconItem && !entry.items.empty())
+            entry.iconItem = entry.items.front();
+
+        if (entry.ensembleItem)
+        {
+            if (!sObjectMgr->GetItemTemplate(entry.ensembleItem))
+                LOG_ERROR("module", "Transmog store: entry {} names Ensemble item {}, which doesn't exist.", entry.id, entry.ensembleItem);
+            else
+            {
+                storeIndexByEnsembleItem[entry.ensembleItem] = i;
+                ++ensembles;
+            }
+        }
+        if (entry.items.empty())
+            LOG_ERROR("module", "Transmog store: entry {} ({}) has no items.", entry.id, entry.name);
+    }
+
+    LOG_INFO("module", "Transmog store: {} entries, {} Ensemble items; store {}, points table '{}'.",
+        storeEntries.size(), ensembles, StoreEnable ? "on" : "off", StorePointsTable);
+}
+
+Transmog::StoreEntry const* Transmog::GetStoreEntry(uint32 id) const
+{
+    auto it = storeIndexById.find(id);
+    return it == storeIndexById.end() ? nullptr : &storeEntries[it->second];
+}
+
+Transmog::StoreEntry const* Transmog::GetStoreEntryByEnsembleItem(uint32 itemId) const
+{
+    auto it = storeIndexByEnsembleItem.find(itemId);
+    return it == storeIndexByEnsembleItem.end() ? nullptr : &storeEntries[it->second];
+}
+
+uint32 Transmog::GetStoreBalance(uint32 accountId, bool& hasPoints) const
+{
+    hasPoints = false;
+    if (StorePointsTable.empty())
+        return 0;
+
+    uint32 earned = 0;
+    if (QueryResult result = CharacterDatabase.Query("SELECT earned FROM {} WHERE account = {}", StorePointsTable, accountId))
+    {
+        hasPoints = true;
+        earned = (*result)[0].Get<uint32>();
+    }
+
+    uint32 spent = 0;
+    if (QueryResult result = CharacterDatabase.Query("SELECT spent FROM mod_transmog_plus_store_spent WHERE account_id = {}", accountId))
+        spent = (*result)[0].Get<uint32>();
+
+    return earned > spent ? earned - spent : 0;
+}
+
+bool Transmog::StoreEntryOwned(uint32 accountId, StoreEntry const& entry)
+{
+    LoadCollectionForAccount(accountId);
+    std::shared_lock<std::shared_mutex> lock(collectionMutex);
+    auto it = collectionCache.find(accountId);
+    if (it == collectionCache.end())
+        return false;
+    for (uint32 itemId : entry.items)
+        if (!it->second.contains(itemId))
+            return false;
+    return !entry.items.empty();
+}
+
+uint32 Transmog::CollectStoreEntry(Player* player, StoreEntry const& entry)
+{
+    uint32 added = 0;
+    for (uint32 itemId : entry.items)
+    {
+        if (CollectAppearance(player, itemId, false))
+        {
+            TransmogAddon::SendCollectionUpdated(player, itemId);
+            ++added;
+        }
+    }
+    return added;
+}
+
+namespace TransmogAddon
+{
+    void SendStorePoints(Player* player)
+    {
+        bool hasPoints = false;
+        uint32 balance = sTransmog->GetStoreBalance(player->GetSession()->GetAccountId(), hasPoints);
+        SendToClient(player, "StorePoints:" + std::to_string(balance) + ":" + (hasPoints ? "1" : "0"));
+    }
+
+    void HandleGetStore(Player* player, std::string const&)
+    {
+        uint32 accountId = player->GetSession()->GetAccountId();
+        bool hasPoints = false;
+        uint32 balance = sTransmog->GetStoreBalance(accountId, hasPoints);
+        SendToClient(player, "StoreBegin:" + std::to_string(balance) + ":" + (hasPoints ? "1" : "0") + ":" + (sTransmog->StoreEnable ? "1" : "0"));
+
+        uint32 count = 0;
+        for (Transmog::StoreEntry const& entry : sTransmog->storeEntries)
+        {
+            if (entry.items.empty())
+                continue;
+
+            uint32 flags = 0;
+            if (sTransmog->StoreEntryOwned(accountId, entry))
+                flags |= 1;
+            for (uint32 itemId : entry.items)
+            {
+                if (TransmogRules_SuitableForTransmogrification(player, sObjectMgr->GetItemTemplate(itemId)))
+                {
+                    flags |= 2;
+                    break;
+                }
+            }
+
+            std::ostringstream items;
+            for (size_t i = 0; i < entry.items.size(); ++i)
+                items << (i ? "," : "") << entry.items[i];
+
+            std::string line = "StoreEntry:" + std::to_string(entry.id) + ":" + std::to_string(entry.section) + ":" +
+                std::to_string(entry.price) + ":" + std::to_string(entry.iconItem) + ":" + std::to_string(entry.rewardLevel) + ":" +
+                std::to_string(flags) + ":" + std::to_string(entry.classMask) + ":" + std::to_string(entry.armorType) + ":" +
+                std::to_string(entry.faction) + ":" + items.str() + ":" + entry.category + ":";
+            // Keep the whole message under the 255-character chat limit (prefix + tab included).
+            std::string name = entry.name;
+            size_t used = std::string(PREFIX).size() + 1 + line.size();
+            size_t room = used < 240 ? 240 - used : 0;
+            if (name.size() > room)
+                name = name.substr(0, room);
+            SendToClient(player, line + name);
+            ++count;
+        }
+
+        SendToClient(player, "StoreEnd:" + std::to_string(count));
+    }
+
+    void HandleStoreBuy(Player* player, std::string const& args)
+    {
+        uint32 id = 0;
+        if (!ParseUint32(args, id))
+            return;
+
+        ChatHandler chat(player->GetSession());
+        auto fail = [&](std::string const& text)
+        {
+            if (!text.empty())
+                chat.SendSysMessage(text);
+            SendToClient(player, "StoreBuyFailed:" + std::to_string(id));
+            SendStorePoints(player);
+        };
+
+        Transmog::StoreEntry const* entry = sTransmog->GetStoreEntry(id);
+        if (!entry || entry->items.empty())
+            return fail("That isn't in the transmog store.");
+        if (!sTransmog->StoreEnable)
+            return fail("The transmog store is closed.");
+        if (entry->section == 4)
+            return fail(entry->name + " is a Paragon reward" +
+                (entry->rewardLevel ? " (Paragon Level " + std::to_string(entry->rewardLevel) + ")." : "."));
+
+        uint32 accountId = player->GetSession()->GetAccountId();
+        if (sTransmog->StoreEntryOwned(accountId, *entry))
+            return fail("You already have every appearance in " + entry->name + ".");
+
+        std::lock_guard<std::mutex> guard(sTransmog->storeMutex);
+        bool hasPoints = false;
+        uint32 balance = sTransmog->GetStoreBalance(accountId, hasPoints);
+        if (!hasPoints)
+            return fail("The transmog store needs Paragon: transmog points come from Paragon levels and rewards.");
+        if (balance < entry->price)
+            return fail("Not enough transmog points: " + entry->name + " costs " + std::to_string(entry->price) +
+                ", you have " + std::to_string(balance) + ".");
+
+        if (entry->price)
+            CharacterDatabase.DirectExecute("INSERT INTO mod_transmog_plus_store_spent (account_id, spent) VALUES ({}, {}) "
+                                            "ON DUPLICATE KEY UPDATE spent = spent + {}", accountId, entry->price, entry->price);
+        uint32 added = sTransmog->CollectStoreEntry(player, *entry);
+        chat.SendSysMessage(AddedLine(*entry));
+        LOG_INFO("module", "Transmog store: account {} ({}) bought {} ({}) for {} point(s); {} new appearance(s).",
+            accountId, player->GetName(), entry->id, entry->name, entry->price, added);
+
+        SendToClient(player, "StoreBought:" + std::to_string(id));
+        SendStorePoints(player);
+    }
+}
+
+// Ensemble items: the item's spell (343015, dummy effect) unlocks the store entry whose
+// ensemble_item is this item; the item is used up (spellcharges -1). Refused when the account
+// already has every piece, so the item isn't wasted.
+class spell_transmog_ensemble : public SpellScript
+{
+    PrepareSpellScript(spell_transmog_ensemble);
+
+    Transmog::StoreEntry const* Entry()
+    {
+        Item* item = GetCastItem();
+        return item ? sTransmog->GetStoreEntryByEnsembleItem(item->GetEntry()) : nullptr;
+    }
+
+    SpellCastResult CheckCast()
+    {
+        Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        if (!player || !player->GetSession())
+            return SPELL_FAILED_DONT_REPORT;
+        Transmog::StoreEntry const* entry = Entry();
+        if (!entry || entry->items.empty())
+        {
+            ChatHandler(player->GetSession()).SendSysMessage("This Ensemble isn't set up in the transmog store.");
+            return SPELL_FAILED_DONT_REPORT;
+        }
+        if (sTransmog->StoreEntryOwned(player->GetSession()->GetAccountId(), *entry))
+        {
+            ChatHandler(player->GetSession()).SendSysMessage("You have already collected this appearance.");   // S1.1 (Tom)
+            return SPELL_FAILED_DONT_REPORT;
+        }
+        return SPELL_CAST_OK;
+    }
+
+    void HandleDummy(SpellEffIndex /*effIndex*/)
+    {
+        Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        Transmog::StoreEntry const* entry = Entry();
+        if (!player || !entry)
+            return;
+        uint32 added = sTransmog->CollectStoreEntry(player, *entry);
+        ChatHandler(player->GetSession()).SendSysMessage("Ensemble: " + entry->name + " has been added to your collection.");
+        LOG_INFO("module", "Transmog store: {} used the Ensemble for {} ({}); {} new appearance(s).",
+            player->GetName(), entry->id, entry->name, added);
+    }
+
+    void Register() override
+    {
+        OnCheckCast += SpellCheckCastFn(spell_transmog_ensemble::CheckCast);
+        OnEffectHit += SpellEffectFn(spell_transmog_ensemble::HandleDummy, EFFECT_0, SPELL_EFFECT_DUMMY);
+    }
+};
+
+void AddSC_TransmogStore()
+{
+    RegisterSpellScript(spell_transmog_ensemble);
+}

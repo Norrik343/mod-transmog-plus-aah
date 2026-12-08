@@ -350,6 +350,29 @@ function Transmog:RequestSets()
     SendAddonMessage(self.prefix, "GetSets", "WHISPER", UnitName("player"))
 end
 
+-- S1: several new appearances at once (a store purchase, an Ensemble) refresh the lists once.
+local refreshFrame = CreateFrame("Frame")
+refreshFrame:Hide()
+refreshFrame:SetScript("OnUpdate", function(self, elapsed)
+    self.wait = (self.wait or 0) - (elapsed or 0)
+    if self.wait > 0 then
+        return
+    end
+    self:Hide()
+    if not TransmogFrame:IsShown() then
+        return
+    end
+    Transmog:aSend("GetAvailableTransmogs")
+    if Transmog.tab == 'sets' then
+        Transmog:RequestSets()
+    end
+end)
+
+function Transmog:QueueCollectionRefresh()
+    refreshFrame.wait = 0.5
+    refreshFrame:Show()
+end
+
 local events = CreateFrame("Frame")
 events:RegisterEvent("CHAT_MSG_ADDON")
 events:RegisterEvent("PLAYER_LOGIN")
@@ -388,10 +411,8 @@ events:SetScript("OnEvent", function(_, event, prefix, message)
         -- A new appearance: the per-slot lists the Apply checks use are out of date (T1.1).
         Transmog.setsDirty = true
         if TransmogFrame:IsShown() then
-            Transmog:aSend("GetAvailableTransmogs")
-            if Transmog.tab == 'sets' then
-                Transmog:RequestSets()
-            end
+            -- S1: a store purchase sends one of these per piece; ask once, half a second later.
+            Transmog:QueueCollectionRefresh()
         end
         return
     end

@@ -88,6 +88,10 @@ Transmog:SetScript("OnEvent", function()
 				if string.sub(message, 1, 4) == "Set:" or string.sub(message, 1, 4) == "Sets" then
 					return
 				end
+				-- AaH fork (2026-12-07, S1): store replies are handled in ui/aah_store_ui.lua.
+				if string.sub(message, 1, 5) == "Store" then
+					return
+				end
 
 				if TransmogFrame_Find(message, "Open", 1, true) then
 					-- Server requests the transmog UI to open.

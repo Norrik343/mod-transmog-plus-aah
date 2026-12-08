@@ -122,6 +122,49 @@ public:
     bool QuestChoices;
     bool QuestChoicesBacklog;
 
+    // AaH fork (2026-12-07, store S1): the transmog store. Entries (weapons, armor pieces,
+    // Ensembles, Paragon reward sets) come from the world tables mod_transmog_plus_store and
+    // mod_transmog_plus_store_item, read at startup. Purchases cost transmog points: the balance
+    // is the points another module records as earned for the account (StorePointsTable, a
+    // characters-database table with the columns account and earned, e.g. mod-paragon-aah's
+    // paragon_transmog_points; read only) minus what this module records as spent
+    // (mod_transmog_plus_store_spent). An Ensemble item (spell 343015, script
+    // spell_transmog_ensemble) unlocks its store entry's pieces when used.
+    bool StoreEnable;
+    std::string StorePointsTable;
+
+    struct StoreEntry
+    {
+        uint32 id = 0;
+        uint8 section = 0;          // 1 weapons, 2 armor, 3 ensembles, 4 rewards
+        std::string name;
+        uint32 price = 0;
+        uint32 iconItem = 0;
+        uint32 ensembleItem = 0;    // item that unlocks this entry when used (0 = none)
+        uint32 rewardLevel = 0;     // rewards section: the Paragon level whose reward unlocks it
+        std::string category;
+        std::vector<uint32> items;
+        uint32 classMask = 0;       // 0 = any class
+        uint8 faction = 0;          // 0 both, 1 Alliance, 2 Horde
+        uint8 armorType = 0;        // armor subclass of the pieces (1-4), 0 = mixed or none
+        uint32 sort = 0;
+    };
+    std::vector<StoreEntry> storeEntries;                       // in display order
+    std::unordered_map<uint32, size_t> storeIndexById;
+    std::unordered_map<uint32, size_t> storeIndexByEnsembleItem;
+    std::mutex storeMutex;                                      // one purchase at a time
+
+    void LoadStore();
+    StoreEntry const* GetStoreEntry(uint32 id) const;
+    StoreEntry const* GetStoreEntryByEnsembleItem(uint32 itemId) const;
+    // Account balance (earned - spent); hasPoints = the points table has a row for the account
+    // (mod-paragon-aah writes one once Paragon is unlocked).
+    uint32 GetStoreBalance(uint32 accountId, bool& hasPoints) const;
+    // Collect every piece of an entry for the player's account (no per-item chat lines; addon
+    // updates sent). Returns the number of new appearances.
+    uint32 CollectStoreEntry(Player* player, StoreEntry const& entry);
+    bool StoreEntryOwned(uint32 accountId, StoreEntry const& entry);
+
     // Account appearance data is shared while logged-in characters reference it.
     std::unordered_map<uint32, std::unordered_set<uint32>> collectionCache;
     std::unordered_map<uint32, uint32> collectionRefCounts;

@@ -499,6 +499,13 @@ namespace TransmogAddon
             HandleRemoveAll(player, args);
         else if (command == "CalculateCost")
             HandleCalculateCost(player, args);
+        // AaH fork (2026-12-07, store S1)
+        else if (command == "GetStore")
+            HandleGetStore(player, args);
+        else if (command == "StoreBuy")
+            HandleStoreBuy(player, args);
+        else if (command == "GetStorePoints")
+            SendStorePoints(player);
     }
 }
 

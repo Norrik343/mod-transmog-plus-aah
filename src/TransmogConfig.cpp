@@ -1,4 +1,6 @@
 #include "Transmog.h"
+#include "Log.h"
+#include <cctype>
 
 namespace
 {
@@ -51,4 +53,18 @@ void Transmog::LoadConfig()
     WitnessWorldBosses = sConfigMgr->GetOption<bool>("Transmog.Witness.WorldBosses", true);
     QuestChoices = sConfigMgr->GetOption<bool>("Transmog.QuestChoices.Enable", false);
     QuestChoicesBacklog = sConfigMgr->GetOption<bool>("Transmog.QuestChoices.Backlog", true);
+
+    // AaH fork (2026-12-07, store S1)
+    StoreEnable = sConfigMgr->GetOption<bool>("Transmog.Store.Enable", false);
+    StorePointsTable = sConfigMgr->GetOption<std::string>("Transmog.Store.PointsTable", "");
+    // A table name only (letters, digits, underscore): it goes into a query.
+    for (char c : StorePointsTable)
+    {
+        if (!std::isalnum(static_cast<unsigned char>(c)) && c != '_')
+        {
+            LOG_ERROR("module", "Transmog.Store.PointsTable '{}' is not a plain table name; store points switched off.", StorePointsTable);
+            StorePointsTable.clear();
+            break;
+        }
+    }
 }

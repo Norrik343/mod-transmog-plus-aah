@@ -185,3 +185,26 @@ Transmog.Witness.BindOnEquip = 0
 Transmog.Witness.WorldBosses = 1
 Transmog.QuestChoices.Enable = 0
 Transmog.QuestChoices.Backlog = 1
+
+###################################################################################################
+#    TRANSMOG STORE (AaH fork, package S1, 2026-12-07)
+#
+#    Transmog.Store.Enable
+#        Description: The store page of the transmog window: weapons, single armor pieces and
+#                     Ensembles bought with transmog points, plus the Paragon reward sets (shown,
+#                     not sold). Entries come from the world tables mod_transmog_plus_store and
+#                     mod_transmog_plus_store_item (read at startup). A purchase unlocks the
+#                     appearances for the whole account. Ensemble items (spell 343015) work
+#                     whatever this is set to.
+#        Default:     0
+#
+#    Transmog.Store.PointsTable
+#        Description: Characters-database table holding the transmog points each account has
+#                     earned (columns `account` and `earned`). This module only reads it; what is
+#                     spent is kept in mod_transmog_plus_store_spent. With mod-paragon-aah:
+#                     paragon_transmog_points. Empty = nobody has points (the store shows
+#                     "Requires Paragon").
+#        Default:     ""
+
+Transmog.Store.Enable = 0
+Transmog.Store.PointsTable = ""

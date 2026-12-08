@@ -3,7 +3,7 @@
 ## Notes: Transmog UI, ported from CMaNGOS to AzerothCore mod-transmog-plus
 ## SavedVariablesPerCharacter: transmogOutfits
 ## SavedVariables: TransmogAaHDB
-## X-AaH-Version: T1.2
+## X-AaH-Version: S1
 core\bootstrap.lua
 core\state.lua
 core\constants.lua
@@ -24,3 +24,4 @@ ui\animations.lua
 core\event_handlers.lua
 transmog.xml
 ui\aah_collection_ui.lua
+ui\aah_store_ui.lua

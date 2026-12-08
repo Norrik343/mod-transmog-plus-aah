@@ -104,8 +104,12 @@ namespace
                 TransmogRules_TierAvailable(player, sourceSub))
                 return true;
 
+            // AaH fork (S2.1, 2026-12-08): a Miscellaneous chest also goes on a robe and the
+            // other way round (the chest/robe exception below is never reached for these).
             if (sourceSub == ITEM_SUBCLASS_ARMOR_MISC)
-                return sourceType == targetType;
+                return sourceType == targetType ||
+                    ((sourceType == INVTYPE_CHEST || sourceType == INVTYPE_ROBE) &&
+                     (targetType == INVTYPE_CHEST || targetType == INVTYPE_ROBE));
         }
 
         return false;

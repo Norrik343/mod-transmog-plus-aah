@@ -1,7 +1,7 @@
 -- AaH fork (Norrik343/mod-transmog-plus-aah, package S1, 2026-12-07): page tabs and the store.
 --   * Page tabs down the window's right edge, like the spellbook's: Collection, Sets, Store
 --     (the Items / Sets buttons along the top are hidden).
---   * Store page: Weapons / Armor / Ensembles / Rewards, bought with transmog points (shared by
+--   * Store page: Weapons / Armor / Ensembles (S2.1: Rewards is its own page), bought with transmog points (shared by
 --     the account; earned through Paragon). The character pane stays on the left: clicking an
 --     entry puts it on the preview; Buy (with a Yes/No) unlocks it into the collection.
 --   * Search box (name, category or item ID), Filters menu (class, armor type, faction, usable
@@ -10,17 +10,22 @@
 -- tab style; one action button centred at the bottom (Buy, or Apply Set / Apply for owned
 -- entries, which puts the pieces on the preview like a click in the Sets tab; none on unclaimed
 -- Rewards), its reason when greyed in a tooltip; Rewards read "Claimed"; no Source filter.
+-- S2.1 (Tom, 2026-12-08): Rewards is its own page (page tabs Collection / Sets / Rewards /
+-- Store) with Weapons / Armor tabs; the Store page keeps Weapons / Armor / Ensembles. A reward
+-- goes under Weapons when any of its pieces is a weapon (server flag 4), else under Armor. Both
+-- pages share this code: Transmog.tab is 'store' for either, store.view says which.
 -- Server side: GetStore / StoreBuy / GetStorePoints (src/TransmogStore.cpp).
 -- Loaded after ui/aah_collection_ui.lua.
 
 local Transmog = _G.Transmog
 
+-- Section tabs per page (S2.1). Store sections are the server's 1-3; Rewards entries (server
+-- section 4) are split into 1 Weapons / 2 Armor by their pieces.
 local SECTIONS = {
-    { id = 1, label = "Weapons" },
-    { id = 2, label = "Armor" },
-    { id = 3, label = "Ensembles" },
-    { id = 4, label = "Rewards" },
+    store = { { id = 1, label = "Weapons" }, { id = 2, label = "Armor" }, { id = 3, label = "Ensembles" } },
+    rewards = { { id = 1, label = "Weapons" }, { id = 2, label = "Armor" } },
 }
+local MAX_SECTIONS = 3
 local ROWS_PER_COLUMN = 8
 local PER_PAGE = ROWS_PER_COLUMN * 2
 local ROW_WIDTH = 232
@@ -45,7 +50,9 @@ Transmog.store = {
     balance = 0,
     hasPoints = false,
     open = false,
+    view = 'store',                       -- S2.1: 'store' or 'rewards'
     section = 1,
+    sectionByView = { store = 1, rewards = 2 },
     page = 1,
     pages = 1,
     selected = nil,
@@ -79,6 +86,8 @@ local PAGE_TABS = {
       text = "Every appearance you have collected, slot by slot." },
     { tab = 'sets', label = "Sets", icon = "Interface\\Icons\\INV_Chest_Plate16",
       text = "Item sets with at least one piece collected." },
+    { tab = 'rewards', label = "Rewards", icon = "Interface\\Icons\\Spell_Holy_PowerInfusion",
+      text = "Appearances unlocked by Paragon rewards." },
     { tab = 'store', label = "Store", icon = "Interface\\Icons\\INV_Misc_Coin_02",
       text = "Weapons, armor and Ensembles for transmog points." },
 }
@@ -226,7 +235,8 @@ local function styleSectionTab(button, active)
 end
 
 local sectionButtons = {}
-for index, section in ipairs(SECTIONS) do
+for index = 1, MAX_SECTIONS do
+    local section = SECTIONS.store[index]
     local button = track(CreateFrame("Button", "TransmogStoreSection" .. index, TransmogFrame, "UIPanelButtonTemplate"))
     button:SetWidth(81)
     button:SetHeight(32)
@@ -240,6 +250,7 @@ for index, section in ipairs(SECTIONS) do
     button.section = section.id
     button:SetScript("OnClick", function(self)
         store.section = self.section
+        store.sectionByView[store.view] = self.section
         store.page = 1
         store.selected = nil
         Transmog:RenderStore()
@@ -371,6 +382,13 @@ local function parseEntry(message)
     local f = tonumber(flags)
     entry.owned = (f % 2) == 1
     entry.usable = (math.floor(f / 2) % 2) == 1
+    entry.weapon = (math.floor(f / 4) % 2) == 1      -- S2.1: a piece is a weapon
+    -- the tab it shows under: store entries by their section, rewards by their pieces
+    if entry.section == 4 then
+        entry.view, entry.tabSection = 'rewards', entry.weapon and 1 or 2
+    else
+        entry.view, entry.tabSection = 'store', entry.section
+    end
     for itemId in string.gmatch(items, "%d+") do
         table.insert(entry.items, tonumber(itemId))
     end
@@ -471,7 +489,7 @@ function Transmog:FilteredStore()
     local f = store.filter
     local text = self.searchText or ""
     for _, entry in ipairs(store.entries) do
-        local ok = entry.section == store.section
+        local ok = entry.view == store.view and entry.tabSection == store.section
         if ok and store.hideOwned and entry.owned then ok = false end
         if ok and f.usable and not entry.usable then ok = false end
         if ok and f.class ~= 0 and entry.classMask ~= 0 and band(entry.classMask, f.class) == 0 then ok = false end
@@ -627,7 +645,7 @@ function Transmog:UpdateStoreFooter()
         buyButton:Disable()
     end
     -- Rewards not claimed yet have no button: only their Paragon reward unlocks them.
-    if store.section == 4 and not (entry and entry.owned) then
+    if store.view == 'rewards' and not (entry and entry.owned) then
         buyButton:Hide()
     else
         buyButton:Show()
@@ -651,8 +669,17 @@ function Transmog:RenderStore()
     end
     ownedBox:SetChecked(store.hideOwned)
     filterButton:SetText(filtersActive() and "Filters *" or "Filters")
-    for _, button in ipairs(sectionButtons) do
-        styleSectionTab(button, button.section == store.section)
+    local sections = SECTIONS[store.view]
+    for index, button in ipairs(sectionButtons) do
+        local section = sections[index]
+        if section then
+            button.section = section.id
+            button.label = section.label
+            styleSectionTab(button, button.section == store.section)
+            button:Show()
+        else
+            button:Hide()
+        end
     end
 
     local list = self:FilteredStore()
@@ -832,7 +859,13 @@ end)
 
 local previousSwitchTab = Transmog_switchTab
 function Transmog_switchTab(to)
-    if to == 'store' then
+    if to == 'store' or to == 'rewards' then
+        if store.view ~= to then
+            store.view = to
+            store.section = store.sectionByView[to] or 1
+            store.page = 1
+            store.selected = nil
+        end
         Transmog.tab = 'store'
         Transmog:hideItems(true)
         Transmog:hideItemBorders()
@@ -840,7 +873,7 @@ function Transmog_switchTab(to)
         if Transmog.currentTransmogSlotName then
             getglobal(Transmog.currentTransmogSlotName .. 'BorderSelected'):Hide()
         end
-        updatePageTabs('store')
+        updatePageTabs(to)
         Transmog:RequestStore()
         Transmog:RenderStore()
         return

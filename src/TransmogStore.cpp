@@ -25,12 +25,17 @@
 //   GetStore        -> StoreBegin:<balance>:<hasPoints>:<storeOn>
 //                      StoreEntry:<id>:<section>:<price>:<iconItem>:<rewardLevel>:<flags>:
 //                                 <classMask>:<armorType>:<faction>:<item,item,...>:<category>:<name>
-//                         flags: 1 owned (every piece collected), 2 usable by this character
+//                         flags: 1 owned (every piece collected), 2 usable by this character,
+//                                4 a piece is a weapon (S2.1: Rewards page tab)
 //                      StoreEnd:<count>
 //   GetStorePoints  -> StorePoints:<balance>:<hasPoints>
 //   StoreBuy:<id>   -> StoreBought:<id> or StoreBuyFailed:<id>, then StorePoints
 // Chat lines: "Ensemble: <name> has been added to your collection." (ensembles, rewards via the
 // Ensemble item) or "<name> has been added to your collection." (weapons, armor). S1.1: colon.
+//
+// S2 (2026-12-08): several entries can name the same Ensemble item; using it unlocks all of them
+// (the P22 reward: six capital city guard sets) and the chat line names the item. Entries whose
+// pieces only the other faction can use aren't sent to a character and can't be bought by it.
 
 namespace
 {
@@ -122,6 +127,8 @@ void Transmog::LoadStore()
             uint32 allowRace = proto->AllowableRace ? uint32(proto->AllowableRace) : 0xFFFFFFFF;
             classMask &= allowClass;
             raceMask &= allowRace;
+            if (proto->Class == ITEM_CLASS_WEAPON)
+                entry.hasWeapon = true;
             if (proto->Class == ITEM_CLASS_ARMOR && TransmogRules_IsTieredArmorSubclass(proto->SubClass) && proto->InventoryType != INVTYPE_CLOAK)
             {
                 if (armorType && armorType != proto->SubClass)
@@ -143,8 +150,10 @@ void Transmog::LoadStore()
                 LOG_ERROR("module", "Transmog store: entry {} names Ensemble item {}, which doesn't exist.", entry.id, entry.ensembleItem);
             else
             {
-                storeIndexByEnsembleItem[entry.ensembleItem] = i;
-                ++ensembles;
+                std::vector<size_t>& list = storeIndexByEnsembleItem[entry.ensembleItem];
+                if (list.empty())
+                    ++ensembles;
+                list.push_back(i);
             }
         }
         if (entry.items.empty())
@@ -161,10 +170,24 @@ Transmog::StoreEntry const* Transmog::GetStoreEntry(uint32 id) const
     return it == storeIndexById.end() ? nullptr : &storeEntries[it->second];
 }
 
-Transmog::StoreEntry const* Transmog::GetStoreEntryByEnsembleItem(uint32 itemId) const
+std::vector<Transmog::StoreEntry const*> Transmog::GetStoreEntriesByEnsembleItem(uint32 itemId) const
 {
+    std::vector<StoreEntry const*> list;
     auto it = storeIndexByEnsembleItem.find(itemId);
-    return it == storeIndexByEnsembleItem.end() ? nullptr : &storeEntries[it->second];
+    if (it != storeIndexByEnsembleItem.end())
+        for (size_t index : it->second)
+            if (!storeEntries[index].items.empty())
+                list.push_back(&storeEntries[index]);
+    return list;
+}
+
+bool Transmog::StoreEntryOtherFaction(Player const* player, StoreEntry const& entry)
+{
+    if (entry.faction == 1)
+        return player->GetTeamId() != TEAM_ALLIANCE;
+    if (entry.faction == 2)
+        return player->GetTeamId() != TEAM_HORDE;
+    return false;
 }
 
 uint32 Transmog::GetStoreBalance(uint32 accountId, bool& hasPoints) const
@@ -233,10 +256,10 @@ namespace TransmogAddon
         uint32 count = 0;
         for (Transmog::StoreEntry const& entry : sTransmog->storeEntries)
         {
-            if (entry.items.empty())
+            if (entry.items.empty() || Transmog::StoreEntryOtherFaction(player, entry))
                 continue;
 
-            uint32 flags = 0;
+            uint32 flags = entry.hasWeapon ? 4 : 0;
             if (sTransmog->StoreEntryOwned(accountId, entry))
                 flags |= 1;
             for (uint32 itemId : entry.items)
@@ -285,7 +308,7 @@ namespace TransmogAddon
         };
 
         Transmog::StoreEntry const* entry = sTransmog->GetStoreEntry(id);
-        if (!entry || entry->items.empty())
+        if (!entry || entry->items.empty() || Transmog::StoreEntryOtherFaction(player, *entry))
             return fail("That isn't in the transmog store.");
         if (!sTransmog->StoreEnable)
             return fail("The transmog store is closed.");
@@ -319,17 +342,30 @@ namespace TransmogAddon
     }
 }
 
-// Ensemble items: the item's spell (343015, dummy effect) unlocks the store entry whose
-// ensemble_item is this item; the item is used up (spellcharges -1). Refused when the account
-// already has every piece, so the item isn't wasted.
+// Ensemble items: the item's spell (343015, dummy effect) unlocks every store entry whose
+// ensemble_item is this item (S2: one item can unlock several sets); the item is used up
+// (spellcharges -1). Refused when the account already has every piece, so the item isn't wasted.
 class spell_transmog_ensemble : public SpellScript
 {
     PrepareSpellScript(spell_transmog_ensemble);
 
-    Transmog::StoreEntry const* Entry()
+    std::vector<Transmog::StoreEntry const*> Entries()
     {
         Item* item = GetCastItem();
-        return item ? sTransmog->GetStoreEntryByEnsembleItem(item->GetEntry()) : nullptr;
+        return item ? sTransmog->GetStoreEntriesByEnsembleItem(item->GetEntry()) : std::vector<Transmog::StoreEntry const*>();
+    }
+
+    // "Ensemble: <set> has been added to your collection." The item's own name is used (it
+    // already starts with "Ensemble: "); one entry without the prefix gets it added.
+    std::string AddedName(std::vector<Transmog::StoreEntry const*> const& entries)
+    {
+        Item* item = GetCastItem();
+        std::string name = item ? item->GetTemplate()->Name1 : std::string();
+        if (name.rfind("Ensemble: ", 0) == 0)
+            return name;
+        if (entries.size() == 1)
+            return "Ensemble: " + entries.front()->name;
+        return name.empty() ? std::string("Ensemble") : "Ensemble: " + name;
     }
 
     SpellCastResult CheckCast()
@@ -337,13 +373,18 @@ class spell_transmog_ensemble : public SpellScript
         Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
         if (!player || !player->GetSession())
             return SPELL_FAILED_DONT_REPORT;
-        Transmog::StoreEntry const* entry = Entry();
-        if (!entry || entry->items.empty())
+        std::vector<Transmog::StoreEntry const*> entries = Entries();
+        if (entries.empty())
         {
             ChatHandler(player->GetSession()).SendSysMessage("This Ensemble isn't set up in the transmog store.");
             return SPELL_FAILED_DONT_REPORT;
         }
-        if (sTransmog->StoreEntryOwned(player->GetSession()->GetAccountId(), *entry))
+        uint32 accountId = player->GetSession()->GetAccountId();
+        bool allOwned = true;
+        for (Transmog::StoreEntry const* entry : entries)
+            if (!sTransmog->StoreEntryOwned(accountId, *entry))
+                allOwned = false;
+        if (allOwned)
         {
             ChatHandler(player->GetSession()).SendSysMessage("You have already collected this appearance.");   // S1.1 (Tom)
             return SPELL_FAILED_DONT_REPORT;
@@ -354,13 +395,16 @@ class spell_transmog_ensemble : public SpellScript
     void HandleDummy(SpellEffIndex /*effIndex*/)
     {
         Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
-        Transmog::StoreEntry const* entry = Entry();
-        if (!player || !entry)
+        std::vector<Transmog::StoreEntry const*> entries = Entries();
+        if (!player || entries.empty())
             return;
-        uint32 added = sTransmog->CollectStoreEntry(player, *entry);
-        ChatHandler(player->GetSession()).SendSysMessage("Ensemble: " + entry->name + " has been added to your collection.");
-        LOG_INFO("module", "Transmog store: {} used the Ensemble for {} ({}); {} new appearance(s).",
-            player->GetName(), entry->id, entry->name, added);
+        uint32 added = 0;
+        for (Transmog::StoreEntry const* entry : entries)
+            added += sTransmog->CollectStoreEntry(player, *entry);
+        std::string name = AddedName(entries);
+        ChatHandler(player->GetSession()).SendSysMessage(name + " has been added to your collection.");
+        LOG_INFO("module", "Transmog store: {} used {} ({} store entr{}); {} new appearance(s).",
+            player->GetName(), name, entries.size(), entries.size() == 1 ? "y" : "ies", added);
     }
 
     void Register() override

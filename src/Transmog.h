@@ -129,7 +129,9 @@ public:
     // characters-database table with the columns account and earned, e.g. mod-paragon-aah's
     // paragon_transmog_points; read only) minus what this module records as spent
     // (mod_transmog_plus_store_spent). An Ensemble item (spell 343015, script
-    // spell_transmog_ensemble) unlocks its store entry's pieces when used.
+    // spell_transmog_ensemble) unlocks its store entry's pieces when used. S2: several entries
+    // can share one Ensemble item (the P22 reward unlocks six guard sets at once), and the store
+    // list shows each character only the entries its faction can use.
     bool StoreEnable;
     std::string StorePointsTable;
 
@@ -147,16 +149,19 @@ public:
         uint32 classMask = 0;       // 0 = any class
         uint8 faction = 0;          // 0 both, 1 Alliance, 2 Horde
         uint8 armorType = 0;        // armor subclass of the pieces (1-4), 0 = mixed or none
+        bool hasWeapon = false;     // S2.1: a piece is a weapon (the Rewards page's Weapons tab)
         uint32 sort = 0;
     };
     std::vector<StoreEntry> storeEntries;                       // in display order
     std::unordered_map<uint32, size_t> storeIndexById;
-    std::unordered_map<uint32, size_t> storeIndexByEnsembleItem;
+    std::unordered_map<uint32, std::vector<size_t>> storeIndexByEnsembleItem;   // S2: one item, several entries
     std::mutex storeMutex;                                      // one purchase at a time
 
     void LoadStore();
     StoreEntry const* GetStoreEntry(uint32 id) const;
-    StoreEntry const* GetStoreEntryByEnsembleItem(uint32 itemId) const;
+    std::vector<StoreEntry const*> GetStoreEntriesByEnsembleItem(uint32 itemId) const;
+    // S2: the entry is for the other faction (every piece is limited to the other faction's races).
+    static bool StoreEntryOtherFaction(Player const* player, StoreEntry const& entry);
     // Account balance (earned - spent); hasPoints = the points table has a row for the account
     // (mod-paragon-aah writes one once Paragon is unlocked).
     uint32 GetStoreBalance(uint32 accountId, bool& hasPoints) const;

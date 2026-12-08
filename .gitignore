@@ -12,3 +12,6 @@ Desktop.ini
 *.exp
 *.pdb
 
+
+# AaH S3: game art for the client patch (copied on the build machine, not kept in git)
+data/client/assets/

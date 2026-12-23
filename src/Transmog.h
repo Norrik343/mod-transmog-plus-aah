@@ -148,7 +148,7 @@ public:
         std::vector<uint32> items;
         uint32 classMask = 0;       // 0 = any class
         uint8 faction = 0;          // 0 both, 1 Alliance, 2 Horde
-        uint8 armorType = 0;        // armor subclass of the pieces (1-4), 0 = mixed or none
+        uint8 armorType = 0;        // armor subclass of the pieces (1-4), 0 = mixed or none; S6: 100 + weapon subclass, 150 off-hands
         bool hasWeapon = false;     // S2.1: a piece is a weapon (the Rewards page's Weapons tab)
         uint32 sort = 0;
         uint32 parent = 0;          // S5: the main entry this is a colour or tier variant of (0 = a main entry)

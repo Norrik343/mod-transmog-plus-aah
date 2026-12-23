@@ -14,6 +14,11 @@
 -- Store) with Weapons / Armor tabs; the Store page keeps Weapons / Armor / Ensembles. A reward
 -- goes under Weapons when any of its pieces is a weapon (server flag 4), else under Armor. Both
 -- pages share this code: Transmog.tab is 'store' for either, store.view says which.
+-- S6 (Tom, 2026-12-23): store tabs in the order Armor, Ensembles, Weapons; Ensembles and Weapons open
+-- on a page of categories (classes, then armor types; weapon types), then list that category's
+-- entries; Back button; page tabs redrawn with art cut from the window's own border.
+-- S8 (Tom, 2026-12-23): Options shows an entry's colors and tiers like the Sets page: a preview of the
+-- full armor per option, with its color and price under it.
 -- Server side: GetStore / StoreBuy / GetStorePoints (src/TransmogStore.cpp).
 -- Loaded after ui/aah_collection_ui.lua.
 
@@ -22,12 +27,13 @@ local Transmog = _G.Transmog
 -- Section tabs per page (S2.1). Store sections are the server's 1-3; Rewards entries (server
 -- section 4) are split into 1 Weapons / 2 Armor by their pieces.
 local SECTIONS = {
-    store = { { id = 1, label = "Weapons" }, { id = 2, label = "Armor" }, { id = 3, label = "Ensembles" } },
+    store = { { id = 2, label = "Armor" }, { id = 3, label = "Ensembles" }, { id = 1, label = "Weapons" } },
     rewards = { { id = 1, label = "Weapons" }, { id = 2, label = "Armor" } },
 }
 local MAX_SECTIONS = 3
 local ROWS_PER_COLUMN = 8
 local PER_PAGE = ROWS_PER_COLUMN * 2
+local LOOKS_PER_PAGE = 10                 -- S8: previews on an Options page (two lines of five)
 local ROW_WIDTH = 232
 local ROW_HEIGHT = 42
 
@@ -41,6 +47,55 @@ local CLASS_BIT_BY_TOKEN = {
     WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8, PRIEST = 16, DEATHKNIGHT = 32,
     SHAMAN = 64, MAGE = 128, WARLOCK = 256, DRUID = 1024,
 }
+
+-- S6: category pages of the store's Ensembles (3) and Weapons (1) tabs, listed left to right: the ten
+-- classes in the first five lines, then the sets any class can use. A set with a class restriction
+-- shows under its class only, one without under its armor type only.
+local CLASS_ART = "Interface\\Glues\\CharacterCreate\\UI-CharacterCreate-Classes"
+local ICONS = "Interface\\Icons\\"
+local CATEGORIES = {
+    [3] = {
+        { key = "warrior", label = "Warrior", class = 1, art = { 0, 0.25, 0, 0.25 } },
+        { key = "paladin", label = "Paladin", class = 2, art = { 0, 0.25, 0.5, 0.75 } },
+        { key = "deathknight", label = "Death Knight", class = 32, art = { 0.25, 0.496, 0.5, 0.75 } },
+        { key = "hunter", label = "Hunter", class = 4, art = { 0, 0.25, 0.25, 0.5 } },
+        { key = "shaman", label = "Shaman", class = 64, art = { 0.25, 0.496, 0.25, 0.5 } },
+        { key = "druid", label = "Druid", class = 1024, art = { 0.742, 0.988, 0, 0.25 } },
+        { key = "rogue", label = "Rogue", class = 8, art = { 0.496, 0.742, 0, 0.25 } },
+        { key = "mage", label = "Mage", class = 128, art = { 0.25, 0.496, 0, 0.25 } },
+        { key = "priest", label = "Priest", class = 16, art = { 0.496, 0.742, 0.25, 0.5 } },
+        { key = "warlock", label = "Warlock", class = 256, art = { 0.742, 0.988, 0.25, 0.5 } },
+        { key = "plate", label = "Plate", armor = 4, icon = ICONS .. "INV_Chest_Plate16" },
+        { key = "mail", label = "Mail", armor = 3, icon = ICONS .. "INV_Chest_Chain_05" },
+        { key = "leather", label = "Leather", armor = 2, icon = ICONS .. "INV_Chest_Leather_08" },
+        { key = "cloth", label = "Cloth", armor = 1, icon = ICONS .. "INV_Chest_Cloth_17" },
+        { key = "misc", label = "Miscellaneous", armor = 0, icon = ICONS .. "INV_Misc_Bag_10" },
+        { key = "all", label = "All Ensembles", all = true, icon = ICONS .. "INV_Misc_Book_09" },
+    },
+    [1] = {
+        { key = "axe1", label = "One-Handed Axes", weapon = 0, icon = ICONS .. "INV_Axe_01" },
+        { key = "axe2", label = "Two-Handed Axes", weapon = 1, icon = ICONS .. "INV_Axe_09" },
+        { key = "mace1", label = "One-Handed Maces", weapon = 4, icon = ICONS .. "INV_Mace_01" },
+        { key = "mace2", label = "Two-Handed Maces", weapon = 5, icon = ICONS .. "INV_Hammer_09" },
+        { key = "sword1", label = "One-Handed Swords", weapon = 7, icon = ICONS .. "INV_Sword_04" },
+        { key = "sword2", label = "Two-Handed Swords", weapon = 8, icon = ICONS .. "INV_Sword_27" },
+        { key = "dagger", label = "Daggers", weapon = 15, icon = ICONS .. "INV_Weapon_ShortBlade_05" },
+        { key = "fist", label = "Fist Weapons", weapon = 13, icon = ICONS .. "INV_Gauntlets_04" },
+        { key = "polearm", label = "Polearms", weapon = 6, icon = ICONS .. "INV_Spear_06" },
+        { key = "staff", label = "Staves", weapon = 10, icon = ICONS .. "INV_Staff_13" },
+        { key = "bow", label = "Bows", weapon = 2, icon = ICONS .. "INV_Weapon_Bow_05" },
+        { key = "crossbow", label = "Crossbows", weapon = 18, icon = ICONS .. "INV_Weapon_Crossbow_02" },
+        { key = "gun", label = "Guns", weapon = 3, icon = ICONS .. "INV_Weapon_Rifle_01" },
+        { key = "thrown", label = "Thrown", weapon = 16, icon = ICONS .. "INV_ThrowingKnife_02" },
+        { key = "wand", label = "Wands", weapon = 19, icon = ICONS .. "INV_Wand_07" },
+        { key = "offhand", label = "Shields & Off-hands", offhand = true, icon = ICONS .. "INV_Shield_06" },
+    },
+}
+local WEAPON_NAMES = {}
+for _, info in ipairs(CATEGORIES[1]) do
+    if info.weapon then WEAPON_NAMES[info.weapon] = info.label end
+end
+
 local ARMOR_NAMES = { [1] = "Cloth", [2] = "Leather", [3] = "Mail", [4] = "Plate" }
 local FACTION_NAMES = { [1] = "Alliance", [2] = "Horde" }
 
@@ -51,13 +106,14 @@ Transmog.store = {
     hasPoints = false,
     open = false,
     view = 'store',                       -- S2.1: 'store' or 'rewards'
-    section = 1,
-    sectionByView = { store = 1, rewards = 2 },
+    section = 2,
+    sectionByView = { store = 2, rewards = 2 },
     page = 1,
     pages = 1,
     selected = nil,
     filter = { class = 0, armor = 0, faction = 0, usable = false },
     hideOwned = false,
+    cat = nil,                            -- S6: the category opened on the Ensembles or Weapons tab
     drill = nil,                          -- S5: id of the main entry whose colours and tiers are listed
     rewardLevel = 0,                      -- S5: Rewards page: only this Paragon level's rewards (0 = all)
 }
@@ -94,43 +150,51 @@ local PAGE_TABS = {
       text = "Weapons, armor and Ensembles for transmog points." },
 }
 local pageTabs = {}
--- S1.1: against the window's right edge. S1.2 (Tom): -18 -48, and the tabs use the transmog
--- window's own slot border (transmog_border; border_2 when selected, border_3 on hover) and sit
--- one frame level BELOW the window, so its edge art covers their inner side and they look
--- attached. They are children of UIParent for that (a child frame always draws above its
--- parent's art) and follow the window's show / hide and level.
--- /transmogtabs <x> <y> still moves them live (not saved).
-local TAB_X, TAB_Y = -18, -48
+-- S6: like the spellbook's page tabs, but with art cut from this window's own border
+-- (assets/page_tab_active and page_tab_inactive, 64 x 64, drawn one to one): the same silver edge,
+-- cut corners and stone. The selected tab opens into the window: its art covers the window's silver
+-- line there, so the two outlines run into each other. The icon's selected and hover glows are the
+-- spellbook's. TAB_X, TAB_Y: the art's top left corner from the window's top right corner; the art
+-- lines up with the border at these numbers. /transmogtabs <x> <y> moves them live (not saved).
+local TAB_X, TAB_Y, TAB_STEP = -28, -66, 52
 local ASSETS = "Interface\\AddOns\\Transmog\\assets\\"
 
+local function placePageTabs(x, y)
+    for index, tab in ipairs(pageTabs) do
+        tab:ClearAllPoints()
+        tab:SetPoint("TOPLEFT", TransmogFrame, "TOPRIGHT", x + 10, y - 7 - (index - 1) * TAB_STEP)
+    end
+end
+
 for index, info in ipairs(PAGE_TABS) do
-    local tab = CreateFrame("CheckButton", "TransmogFramePageTab" .. index, UIParent)
-    tab:Hide()
-    tab:SetWidth(36)
-    tab:SetHeight(36)
-    tab:SetPoint("TOPLEFT", TransmogFrame, "TOPRIGHT", TAB_X, TAB_Y - (index - 1) * 48)
+    local tab = CreateFrame("CheckButton", "TransmogFramePageTab" .. index, TransmogFrame)
+    tab:SetWidth(45)
+    tab:SetHeight(49)
 
-    local icon = tab:CreateTexture(nil, "BORDER")
+    local art = tab:CreateTexture(nil, "BACKGROUND")
+    art:SetWidth(64)
+    art:SetHeight(64)
+    art:SetPoint("TOPLEFT", tab, "TOPLEFT", -10, 7)
+    art:SetTexture(ASSETS .. "page_tab_inactive")
+    tab.art = art
+
+    local icon = tab:CreateTexture(nil, "ARTWORK")
     icon:SetTexture(info.icon)
-    icon:SetWidth(30)
-    icon:SetHeight(30)
-    icon:SetPoint("CENTER", tab, "CENTER", 0, 0)
-
-    -- the same frame as the equipment slots (48 around a 26 icon there: scaled for 30)
-    local border = tab:CreateTexture(nil, "ARTWORK")
-    border:SetTexture(ASSETS .. "transmog_border")
-    border:SetWidth(55)
-    border:SetHeight(55)
-    border:SetPoint("CENTER", icon, "CENTER", 1, 0)
+    icon:SetTexCoord(0.06, 0.94, 0.06, 0.94)
+    icon:SetWidth(32)
+    icon:SetHeight(32)
+    icon:SetPoint("TOPLEFT", art, "TOPLEFT", 15, -15)
+    tab.icon = icon
 
     local hover = tab:CreateTexture(nil, "HIGHLIGHT")
-    hover:SetTexture(ASSETS .. "border_3")
+    hover:SetTexture("Interface\\Buttons\\ButtonHilight-Square")
     hover:SetBlendMode("ADD")
-    hover:SetAllPoints(border)
+    hover:SetAllPoints(icon)
 
     local selected = tab:CreateTexture(nil, "OVERLAY")
-    selected:SetTexture(ASSETS .. "border_2")
-    selected:SetAllPoints(border)
+    selected:SetTexture("Interface\\Buttons\\CheckButtonHilight")
+    selected:SetBlendMode("ADD")
+    selected:SetAllPoints(icon)
     selected:Hide()
     tab.selected = selected
 
@@ -150,30 +214,7 @@ for index, info in ipairs(PAGE_TABS) do
     end)
     pageTabs[index] = tab
 end
-
--- Keep the tabs just under the window (same strata, one level lower) and shown with it.
-local function syncPageTabs()
-    local level = math.max(0, TransmogFrame:GetFrameLevel() - 1)
-    for _, tab in ipairs(pageTabs) do
-        tab:SetFrameStrata(TransmogFrame:GetFrameStrata())
-        tab:SetFrameLevel(level)
-        if TransmogFrame:IsShown() then
-            tab:Show()
-        else
-            tab:Hide()
-        end
-    end
-end
-TransmogFrame:HookScript("OnShow", syncPageTabs)
-TransmogFrame:HookScript("OnHide", syncPageTabs)
-TransmogFrame:HookScript("OnMouseDown", syncPageTabs)   -- the window rises when clicked (toplevel)
-
-local function placePageTabs(x, y)
-    for index, tab in ipairs(pageTabs) do
-        tab:ClearAllPoints()
-        tab:SetPoint("TOPLEFT", TransmogFrame, "TOPRIGHT", x, y - (index - 1) * 48)
-    end
-end
+placePageTabs(TAB_X, TAB_Y)
 
 SLASH_TRANSMOGTABS1 = "/transmogtabs"
 SlashCmdList["TRANSMOGTABS"] = function(msg)
@@ -190,6 +231,7 @@ local function updatePageTabs(current)
     for _, tab in ipairs(pageTabs) do
         local on = tab.info.tab == current
         tab:SetChecked(on)
+        tab.art:SetTexture(ASSETS .. (on and "page_tab_active" or "page_tab_inactive"))
         if on then tab.selected:Show() else tab.selected:Hide() end
     end
 end
@@ -256,6 +298,7 @@ for index = 1, MAX_SECTIONS do
         store.page = 1
         store.selected = nil
         store.drill = nil
+        store.cat = nil          -- S6: the tab always opens on its categories
         Transmog:RenderStore()
     end)
     sectionButtons[index] = button
@@ -307,15 +350,23 @@ buyButton:SetScript("OnLeave", function()
     GameTooltip:Hide()
 end)
 
--- S5: Options (N) opens a main entry's colours and tiers; in that list the same button reads Back.
+-- S5: Options (N) opens a main entry's colors and tiers. S6: Back leaves that list or a category.
+-- S7 (Tom): Back left of the action button, Options right of it.
 local variantButton = track(CreateFrame("Button", "TransmogStoreVariantButton", TransmogFrame, "UIPanelButtonTemplate"))
 variantButton:SetWidth(110)
 variantButton:SetHeight(24)
-variantButton:SetPoint("RIGHT", buyButton, "LEFT", -8, 0)
+variantButton:SetPoint("LEFT", buyButton, "RIGHT", 8, 0)
 variantButton:SetText("Options")
 
-local drillText = track(TransmogFrame:CreateFontString("TransmogStoreDrillText", "ARTWORK", "GameFontNormal"))
-drillText:SetPoint("BOTTOM", TransmogFrame, "BOTTOMLEFT", 488, 58)
+local backButton = track(CreateFrame("Button", "TransmogStoreBackButton", TransmogFrame, "UIPanelButtonTemplate"))
+backButton:SetWidth(80)
+backButton:SetHeight(24)
+backButton:SetPoint("RIGHT", buyButton, "LEFT", -8, 0)
+backButton:SetText("Back")
+
+-- S6: what is listed (a category, or an entry's colors and tiers), between the search box and the rows
+local drillText = track(TransmogFrame:CreateFontString("TransmogStoreDrillText", "ARTWORK", "GameFontNormalSmall"))
+drillText:SetPoint("CENTER", TransmogFrame, "TOPLEFT", 488, -105)
 drillText:SetWidth(460)
 
 -- S5: Rewards page: one button per Paragon reward level (All first), right of the section tabs.
@@ -390,6 +441,10 @@ local function getRow(index)
     row.sub:SetJustifyH("LEFT")
 
     row:SetScript("OnClick", function(self)
+        if self.cat then
+            Transmog:OpenCategory(self.cat)
+            return
+        end
         Transmog:SelectStoreEntry(self.entry)
     end)
     -- S5: double-click a main entry with variants to list them
@@ -409,10 +464,180 @@ local function getRow(index)
 end
 
 ----------------------------------------------------------------------------------------------
+-- S8: previews of an entry's colors and tiers (the Options page), in the Sets page's cells
+----------------------------------------------------------------------------------------------
+
+local looks = {}
+
+-- Try an entry's pieces on. A set can hold two helms or two pairs of shoulders (Radiant Lightbringer):
+-- the first one shows.
+local function tryOnItems(model, items)
+    local seen = {}
+    for _, itemId in ipairs(items) do
+        local slot = select(9, GetItemInfo(itemId))
+        local single = slot == "INVTYPE_HEAD" or slot == "INVTYPE_SHOULDER"
+        if not (single and seen[slot]) then
+            model:TryOn(itemId)
+        end
+        if single then
+            seen[slot] = true
+        end
+    end
+end
+
+-- "7th Legion Plate Tier 2 Helm & Shoulders (Dark Gold)" -> "Dark Gold", "2"
+local function colorAndTier(entry)
+    return string.match(entry.name, "%(([^()]*)%)$"), string.match(entry.name, "Tier (%d)")
+end
+
+-- The set an option of only a few pieces (helm and shoulders of another tier) is shown with: the full
+-- set of the same color, else the main entry.
+local function bodyFor(entry)
+    if #entry.items >= 5 then
+        return nil
+    end
+    local color = colorAndTier(entry)
+    local best
+    for _, other in ipairs(store.entries) do
+        if other.id ~= entry.id and (other.id == store.drill or other.parent == store.drill)
+            and #other.items > #(best or entry).items and color and colorAndTier(other) == color then
+            best = other
+        end
+    end
+    return best or (entry.main and #entry.main.items >= 5 and entry.main) or nil
+end
+
+local function dressLook(cell)
+    if not cell.entry then
+        return
+    end
+    cell.model:Undress()
+    local body = bodyFor(cell.entry)
+    if body then
+        tryOnItems(cell.model, body.items)
+    end
+    tryOnItems(cell.model, cell.entry.items)
+end
+
+-- The client puts the character's own gear back on a model that has just loaded, or when the
+-- character changes: dress the previews again a moment later (as the Sets page does).
+local lookTimer = CreateFrame("Frame")
+lookTimer:Hide()
+lookTimer:SetScript("OnUpdate", function(self, elapsed)
+    self.wait = (self.wait or 0) - (elapsed or 0)
+    if self.wait > 0 then
+        return
+    end
+    self:Hide()
+    if Transmog.tab ~= 'store' or not store.drill or not TransmogFrame:IsShown() then
+        return
+    end
+    for _, cell in ipairs(looks) do
+        if cell:IsShown() then
+            dressLook(cell)
+        end
+    end
+end)
+
+local function queueLooks(delay)
+    lookTimer.wait = delay
+    lookTimer:Show()
+end
+
+local function hideLooks()
+    for _, cell in ipairs(looks) do
+        cell.shownId = nil
+        cell:Hide()
+    end
+end
+
+local function getLook(index)
+    if looks[index] then
+        return looks[index]
+    end
+    local name = "TransmogStoreLook" .. index
+    local cell = CreateFrame("Frame", name, TransmogFrame, "TransmogFrameLookTemplate")
+    cell.button = getglobal(name .. "Button")
+    cell.model = getglobal(name .. "ItemModel")
+    cell.check = getglobal(name .. "ButtonCheck")
+    getglobal(name .. "ButtonRevert"):Hide()
+    cell.label = cell:CreateFontString(name .. "Label", "OVERLAY", "GameFontHighlightSmall")
+    cell.label:SetPoint("TOP", cell, "TOP", -2, -116)
+    cell.label:SetWidth(90)
+    cell.price = cell:CreateFontString(name .. "Price", "OVERLAY", "GameFontNormalSmall")
+    cell.price:SetPoint("TOP", cell.label, "BOTTOM", 0, -1)
+    cell.price:SetWidth(90)
+    cell.button:SetScript("OnClick", function(self)
+        PlaySound("igMainMenuOptionCheckBoxOn")
+        Transmog:SelectStoreEntry(self.entry)
+    end)
+    cell.button:SetScript("OnEnter", function(self)
+        Transmog:ShowStoreTooltip(self)
+    end)
+    cell.button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    looks[index] = cell
+    return cell
+end
+
+local function lookLabel(entry)
+    local color, tier = colorAndTier(entry)
+    if entry.parent == 0 and not color then
+        return "|cffffd100Main set|r"
+    end
+    local text = (tier and ("Tier " .. tier .. " ") or "") .. (color or entry.name)
+    return entry.parent == 0 and ("|cffffd100" .. text .. "|r") or text
+end
+
+local function lookPrice(entry)
+    if entry.owned then
+        return (entry.section == 4 and entry.parent == 0) and "|cff20ff20Claimed|r" or "|cff20ff20Owned|r"
+    end
+    if entry.section == 4 and entry.parent == 0 then
+        return entry.rewardLevel > 0 and ("|cffffd100Level " .. entry.rewardLevel .. "|r") or "|cffffd100Reward|r"
+    end
+    local text = entry.price .. (entry.price == 1 and " point" or " points")
+    if not store.hasPoints or (entry.main and not entry.main.owned) then
+        return "|cff808080" .. text .. "|r"
+    end
+    return (entry.price > store.balance and "|cffff4040" or "|cffffffff") .. text .. "|r"
+end
+
+local function drawLook(index, entry)
+    local cell = getLook(index)
+    if not entry then
+        cell.shownId = nil
+        cell.entry, cell.button.entry = nil, nil
+        cell:Hide()
+        return
+    end
+    cell.entry, cell.button.entry = entry, entry
+    cell:ClearAllPoints()
+    cell:SetPoint("TOPLEFT", TransmogFrame, "TOPLEFT", 263 + ((index - 1) % 5) * 90, -125 - math.floor((index - 1) / 5) * 143)
+    local selected = store.selected and store.selected.id == entry.id
+    cell.button:SetNormalTexture("Interface\\AddOns\\Transmog\\assets\\" .. (selected and "item_bg_selected" or "item_bg_normal"))
+    if entry.owned then cell.check:Show() else cell.check:Hide() end
+    cell.label:SetText(lookLabel(entry))
+    cell.price:SetText(lookPrice(entry))
+    cell:Show()
+    -- only a cell that shows something new is dressed, so a click doesn't redraw every preview
+    if cell.shownId ~= entry.id then
+        cell.shownId = entry.id
+        cell.model:SetUnit("player")
+        cell.model:SetRotation(0.61)
+        dressLook(cell)
+        queueLooks(0.15)
+    end
+end
+
+----------------------------------------------------------------------------------------------
 -- Data
 ----------------------------------------------------------------------------------------------
 
 -- StoreEntry:<id>:<section>:<price>:<icon>:<rewardLevel>:<flags>:<classMask>:<armorType>:<faction>:<parent>:<items>:<category>:<name>
+-- (S6: <armorType> of an entry with weapons, or of a shield or off-hand, is 100 + the weapon subclass,
+-- 150 for shields and held off-hands)
 -- (S5: <parent> = the main entry a colour or tier variant belongs to, 0 for a main entry)
 local function parseEntry(message)
     local id, section, price, icon, rewardLevel, flags, classMask, armorType, faction, parent, items, category, name =
@@ -426,6 +651,9 @@ local function parseEntry(message)
         faction = tonumber(faction), category = category, name = name, items = {},
         parent = tonumber(parent), variants = 0,
     }
+    if entry.armorType >= 100 then
+        entry.weaponType, entry.armorType = entry.armorType - 100, 0
+    end
     local f = tonumber(flags)
     entry.owned = (f % 2) == 1
     entry.usable = (math.floor(f / 2) % 2) == 1
@@ -459,7 +687,14 @@ end
 
 local events = CreateFrame("Frame")
 events:RegisterEvent("CHAT_MSG_ADDON")
+events:RegisterEvent("UNIT_MODEL_CHANGED")
 events:SetScript("OnEvent", function(_, event, prefix, message)
+    if event == "UNIT_MODEL_CHANGED" then
+        if prefix == "player" and Transmog.tab == 'store' and store.drill and TransmogFrame:IsShown() then
+            queueLooks(0.2)
+        end
+        return
+    end
     if prefix ~= Transmog.prefix or not message or string.sub(message, 1, 5) ~= "Store" then
         return
     end
@@ -551,17 +786,54 @@ local function matchesSearch(entry, text)
     return false
 end
 
-function Transmog:FilteredStore()
+-- S6: does an entry belong to a category? Weapon types without a category of their own go with the off-hands.
+local function inCategory(entry, cat)
+    if cat.all then
+        return true
+    end
+    if cat.weapon then
+        return entry.weaponType == cat.weapon
+    elseif cat.offhand then
+        return not WEAPON_NAMES[entry.weaponType or -1]
+    end
+    if entry.classMask ~= 0 then
+        return cat.class ~= nil and band(entry.classMask, cat.class) ~= 0
+    end
+    return cat.armor == entry.armorType
+end
+
+local function categoryByKey(key)
+    for _, cat in ipairs(CATEGORIES[store.section] or {}) do
+        if cat.key == key then
+            return cat
+        end
+    end
+end
+
+-- The categories to show now, or nil when entries are listed: a search looks through the whole tab.
+local function shownCategories()
+    if store.view == 'store' and not store.drill and not store.cat and (Transmog.searchText or "") == "" then
+        return CATEGORIES[store.section]
+    end
+end
+
+function Transmog:FilteredStore(only)
     local out = {}
     local f = store.filter
     local text = self.searchText or ""
+    local cat = only
+    if not cat and store.view == 'store' and store.cat and text == "" then
+        cat = categoryByKey(store.cat)
+    end
     for _, entry in ipairs(store.entries) do
         local ok
         if store.drill then
             -- S5: a main entry's own list: the main entry first, then its variants (no filters but Hide owned)
             ok = entry.id == store.drill or entry.parent == store.drill
             if ok and entry.id ~= store.drill and store.hideOwned and entry.owned then ok = false end
-            if ok then
+            if ok and entry.id == store.drill then
+                table.insert(out, 1, entry)     -- S8.1: always first, whatever the store's sort numbers say
+            elseif ok then
                 table.insert(out, entry)
             end
             ok = false
@@ -569,6 +841,7 @@ function Transmog:FilteredStore()
             ok = entry.view == store.view and entry.tabSection == store.section
             -- variants stay under their main entry, except in search results
             if ok and entry.parent ~= 0 and text == "" then ok = false end
+            if ok and cat and not inCategory(entry, cat) then ok = false end
             if ok and store.view == 'rewards' and store.rewardLevel ~= 0 and entry.rewardLevel ~= store.rewardLevel then ok = false end
         end
         if ok and store.hideOwned and entry.owned and not entry.openVariants then ok = false end
@@ -683,6 +956,7 @@ function Transmog:HideStore()
     for _, row in ipairs(rows) do
         row:Hide()
     end
+    hideLooks()
 end
 
 local function showCollectionWidgets(show)
@@ -738,31 +1012,43 @@ function Transmog:UpdateStoreFooter()
         buyButton:Disable()
     end
     -- Rewards not claimed yet have no button: only their Paragon reward unlocks them. S5: their
-    -- variants (colours and tiers) are bought like store entries.
+    -- variants (colors and tiers) are bought like store entries.
     if store.view == 'rewards' and not (entry and (entry.owned or entry.parent ~= 0)) then
         buyButton:Hide()
     else
         buyButton:Show()
     end
 
-    -- S5: Options (N) for a selected main entry with variants; Back in a variant list.
-    if store.drill then
-        variantButton:SetText("Back")
-        variantButton:Show()
-        local main
-        for _, e in ipairs(store.entries) do
-            if e.id == store.drill then main = e end
-        end
-        drillText:SetText(main and (main.name .. ": colours and tiers") or "")
-        drillText:Show()
-    elseif entry and entry.parent == 0 and (entry.variants or 0) > 0 then
+    -- S5: Options (N) for a selected main entry with variants. S6: Back in its list and in a category.
+    if not store.drill and entry and entry.parent == 0 and (entry.variants or 0) > 0 then
         variantButton:SetText("Options (" .. entry.variants .. ")")
         variantButton:Show()
-        drillText:Hide()
     else
         variantButton:Hide()
-        drillText:Hide()
     end
+    local title = ""
+    if store.drill then
+        for _, e in ipairs(store.entries) do
+            if e.id == store.drill then title = e.name .. ": colors and tiers" end
+        end
+    elseif store.view == 'store' and store.cat and (self.searchText or "") == "" then
+        local cat = categoryByKey(store.cat)
+        title = cat and cat.label or ""
+    end
+    drillText:SetText(title)
+    if title ~= "" then backButton:Show() else backButton:Hide() end
+    if shownCategories() then
+        buyButton:Hide()
+        variantButton:Hide()
+    end
+end
+
+function Transmog:OpenCategory(cat)
+    PlaySound("igMainMenuOptionCheckBoxOn")
+    store.cat = cat.key
+    store.page = 1
+    store.selected = nil
+    self:RenderStore()
 end
 
 function Transmog:OpenVariants(entry)
@@ -772,7 +1058,13 @@ function Transmog:OpenVariants(entry)
     self:RenderStore()
 end
 
-variantButton:SetScript("OnClick", function(self)
+variantButton:SetScript("OnClick", function()
+    if store.selected then
+        Transmog:OpenVariants(store.selected)
+    end
+end)
+
+backButton:SetScript("OnClick", function()
     if store.drill then
         local back = store.drill
         store.drill = nil
@@ -781,15 +1073,46 @@ variantButton:SetScript("OnClick", function(self)
             if e.id == back then store.selected = e end
         end
         -- back to the page the main entry is on
-        local list = Transmog:FilteredStore()
-        for index, e in ipairs(list) do
+        for index, e in ipairs(Transmog:FilteredStore()) do
             if e.id == back then store.page = math.ceil(index / PER_PAGE) end
         end
-        Transmog:RenderStore()
-    elseif store.selected then
-        Transmog:OpenVariants(store.selected)
+    else
+        store.cat = nil
+        store.page = 1
+        store.selected = nil
     end
+    Transmog:RenderStore()
 end)
+
+-- S6: one line of a category page, left to right.
+local function drawCategory(row, index, cat)
+    local count = #Transmog:FilteredStore(cat)
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", TransmogFrame, "TOPLEFT", 262 + ((index - 1) % 2) * (ROW_WIDTH + 10),
+        -112 - math.floor((index - 1) / 2) * ROW_HEIGHT)
+    row.entry, row.cat = nil, cat
+    if cat.art then
+        row.icon:SetTexture(CLASS_ART)
+        row.icon:SetTexCoord(unpack(cat.art))
+    else
+        row.icon:SetTexture(cat.icon)
+        row.icon:SetTexCoord(0, 1, 0, 1)
+    end
+    local noun = store.section == 1 and "weapon" or "set"
+    if count > 0 then
+        row.icon:SetVertexColor(1, 1, 1)
+        row.name:SetText("|cffffd100" .. cat.label .. "|r")
+        row.sub:SetText("|cffffffff" .. count .. " " .. noun .. (count == 1 and "" or "s") .. "|r")
+    else
+        row.icon:SetVertexColor(0.45, 0.45, 0.45)
+        row.name:SetText("|cff909090" .. cat.label .. "|r")
+        row.sub:SetText("|cff707070No " .. noun .. "s|r")
+    end
+    row.check:Hide()
+    row.lock:Hide()
+    row.selectedTex:Hide()
+    row:Show()
+end
 
 function Transmog:RenderStore()
     if self.tab ~= 'store' then
@@ -860,27 +1183,49 @@ function Transmog:RenderStore()
         end
     end
 
-    local list = self:FilteredStore()
-    store.pages = math.max(1, math.ceil(#list / PER_PAGE))
+    local cats = store.loaded and store.open and shownCategories() or nil
+    local list = cats and {} or self:FilteredStore()
+    local perPage = store.drill and LOOKS_PER_PAGE or PER_PAGE
+    store.pages = math.max(1, math.ceil(#list / perPage))
     store.page = math.max(1, math.min(store.page, store.pages))
 
     if not store.loaded then
         emptyText:SetText("Loading the store...")
     elseif not store.open then
         emptyText:SetText("The transmog store is closed.")
+    elseif cats then
+        emptyText:SetText("")
+    elseif #list == 0 and store.view == 'store' and store.cat and not filtersActive() and not store.hideOwned
+        and (self.searchText or "") == "" then
+        emptyText:SetText("Nothing in this category yet.")
     elseif #list == 0 then
         emptyText:SetText("Nothing here matches the search or filters.")
     else
         emptyText:SetText("")
     end
 
-    local first = (store.page - 1) * PER_PAGE
+    local first = (store.page - 1) * perPage
+    if store.drill and store.open then
+        for i = 1, LOOKS_PER_PAGE do
+            drawLook(i, list[first + i])
+        end
+    else
+        hideLooks()
+    end
     for i = 1, PER_PAGE do
         local row = getRow(i)
-        local entry = store.open and list[first + i] or nil
-        if entry then
+        local entry = store.open and not store.drill and list[first + i] or nil
+        if cats then
+            if cats[i] then
+                drawCategory(row, i, cats[i])
+            else
+                row.entry, row.cat = nil, nil
+                row:Hide()
+            end
+        elseif entry then
+            row.cat = nil
+            row.icon:SetTexCoord(0, 1, 0, 1)
             local col = math.floor((i - 1) / ROWS_PER_COLUMN)
-            -- S5: the main entry heads its own variant list in gold
             local line = (i - 1) % ROWS_PER_COLUMN
             row:ClearAllPoints()
             row:SetPoint("TOPLEFT", TransmogFrame, "TOPLEFT", 262 + col * (ROW_WIDTH + 10), -112 - line * ROW_HEIGHT)
@@ -891,11 +1236,7 @@ function Transmog:RenderStore()
             else
                 row.icon:SetVertexColor(0.9, 0.35, 0.35)
             end
-            if store.drill and entry.id == store.drill then
-                row.name:SetText("|cffffd100" .. entry.name .. "|r")
-            else
-                row.name:SetText(entry.name)
-            end
+            row.name:SetText(entry.name)
             row.sub:SetText(priceLine(entry))
             if entry.owned then
                 row.check:Show()
@@ -911,7 +1252,7 @@ function Transmog:RenderStore()
             end
             row:Show()
         else
-            row.entry = nil
+            row.entry, row.cat = nil, nil
             row:Hide()
         end
     end
@@ -935,9 +1276,7 @@ function Transmog:SelectStoreEntry(entry)
     end
     store.selected = entry
     self:RefreshPreviewModel()
-    for _, itemId in ipairs(entry.items) do
-        TransmogFramePlayerModel:TryOn(itemId)
-    end
+    tryOnItems(TransmogFramePlayerModel, entry.items)
     self:RenderStore()
 end
 
@@ -961,7 +1300,9 @@ function Transmog:ShowStoreTooltip(row)
     if entry.category ~= "" then
         GameTooltip:AddLine(entry.category, 0.7, 0.7, 0.7)
     end
-    if entry.section ~= 1 then
+    if entry.weaponType then
+        GameTooltip:AddLine(WEAPON_NAMES[entry.weaponType] or "Shield or off-hand", 1, 1, 1)
+    elseif entry.section ~= 1 then
         if entry.armorType ~= 0 then
             GameTooltip:AddLine(ARMOR_NAMES[entry.armorType] .. " armor", 1, 1, 1)
         else
@@ -986,7 +1327,7 @@ function Transmog:ShowStoreTooltip(row)
             GameTooltip:AddLine("Needs " .. entry.main.name .. " in your collection first.", 1, 0.3, 0.3, true)
         end
     elseif (entry.variants or 0) > 0 then
-        GameTooltip:AddLine(entry.variants .. " more colours or tiers: Options, or double-click.", 1, 0.82, 0, true)
+        GameTooltip:AddLine(entry.variants .. " more colors or tiers: Options, or double-click.", 1, 0.82, 0, true)
     end
     if entry.section == 4 and entry.parent == 0 then
         if entry.rewardLevel > 0 then
@@ -1057,6 +1398,7 @@ function Transmog_switchTab(to)
             store.page = 1
             store.selected = nil
             store.drill = nil
+            store.cat = nil
         end
         Transmog.tab = 'store'
         Transmog:hideItems(true)

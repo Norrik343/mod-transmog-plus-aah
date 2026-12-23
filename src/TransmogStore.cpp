@@ -41,6 +41,9 @@
 // main entry a colour or tier variant belongs to (0 = a main entry). StoreEntry gains a <parent> field
 // after <faction>. A variant can be bought, in any section (Rewards included), once every piece of its
 // main entry is in the collection; Ensemble items unlock main entries only (variants have none).
+//
+// S6 (2026-12-23): <armorType> also tells the weapon type, for the store's Weapons categories: 100 + the
+// subclass of the entry's first weapon, or 150 for an entry of shields and held off-hands only.
 
 namespace
 {
@@ -149,6 +152,8 @@ void Transmog::LoadStore()
         uint32 raceMask = 0xFFFFFFFF;
         uint8 armorType = 0;
         bool mixed = false;
+        uint8 weaponType = 0;
+        bool offhand = false;
         for (uint32 itemId : entry.items)
         {
             ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
@@ -157,7 +162,13 @@ void Transmog::LoadStore()
             classMask &= allowClass;
             raceMask &= allowRace;
             if (proto->Class == ITEM_CLASS_WEAPON)
+            {
                 entry.hasWeapon = true;
+                if (!weaponType)
+                    weaponType = uint8(100 + proto->SubClass);
+            }
+            else if (proto->InventoryType == INVTYPE_SHIELD || proto->InventoryType == INVTYPE_HOLDABLE)
+                offhand = true;
             if (proto->Class == ITEM_CLASS_ARMOR && TransmogRules_IsTieredArmorSubclass(proto->SubClass) && proto->InventoryType != INVTYPE_CLOAK)
             {
                 if (armorType && armorType != proto->SubClass)
@@ -165,7 +176,8 @@ void Transmog::LoadStore()
                 armorType = proto->SubClass;
             }
         }
-        entry.armorType = mixed ? 0 : armorType;
+        // S6: a set with armor pieces keeps its armor type even when it includes a weapon
+        entry.armorType = mixed ? 0 : (armorType ? armorType : (weaponType ? weaponType : (offhand ? 150 : 0)));
         entry.classMask = (classMask & ALL_CLASSES) == ALL_CLASSES ? 0 : (classMask & ALL_CLASSES);
         bool alliance = raceMask & ALLIANCE_RACES;
         bool horde = raceMask & HORDE_RACES;

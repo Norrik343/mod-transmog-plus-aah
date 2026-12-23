@@ -151,6 +151,8 @@ public:
         uint8 armorType = 0;        // armor subclass of the pieces (1-4), 0 = mixed or none
         bool hasWeapon = false;     // S2.1: a piece is a weapon (the Rewards page's Weapons tab)
         uint32 sort = 0;
+        uint32 parent = 0;          // S5: the main entry this is a colour or tier variant of (0 = a main entry)
+        uint32 variants = 0;        // S5: how many variants a main entry has
     };
     std::vector<StoreEntry> storeEntries;                       // in display order
     std::unordered_map<uint32, size_t> storeIndexById;

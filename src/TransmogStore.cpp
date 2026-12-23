@@ -24,7 +24,7 @@
 // Addon protocol (prefix "transmog"):
 //   GetStore        -> StoreBegin:<balance>:<hasPoints>:<storeOn>
 //                      StoreEntry:<id>:<section>:<price>:<iconItem>:<rewardLevel>:<flags>:
-//                                 <classMask>:<armorType>:<faction>:<item,item,...>:<category>:<name>
+//                                 <classMask>:<armorType>:<faction>:<parent>:<item,item,...>:<category>:<name>
 //                         flags: 1 owned (every piece collected), 2 usable by this character,
 //                                4 a piece is a weapon (S2.1: Rewards page tab)
 //                      StoreEnd:<count>
@@ -36,6 +36,11 @@
 // S2 (2026-12-08): several entries can name the same Ensemble item; using it unlocks all of them
 // (the P22 reward: six capital city guard sets) and the chat line names the item. Entries whose
 // pieces only the other faction can use aren't sent to a character and can't be bought by it.
+//
+// S5 (2026-12-17): variants. Column `parent` (added by mod_transmog_plus_aah_store_041_s5.sql) names the
+// main entry a colour or tier variant belongs to (0 = a main entry). StoreEntry gains a <parent> field
+// after <faction>. A variant can be bought, in any section (Rewards included), once every piece of its
+// main entry is in the collection; Ensemble items unlock main entries only (variants have none).
 
 namespace
 {
@@ -64,7 +69,7 @@ void Transmog::LoadStore()
     storeIndexById.clear();
     storeIndexByEnsembleItem.clear();
 
-    QueryResult result = WorldDatabase.Query("SELECT id, section, name, price, icon_item, ensemble_item, reward_level, category, sort "
+    QueryResult result = WorldDatabase.Query("SELECT id, section, name, price, icon_item, ensemble_item, reward_level, category, sort, parent "
                                              "FROM mod_transmog_plus_store ORDER BY section, sort, id");
     if (!result)
     {
@@ -85,6 +90,7 @@ void Transmog::LoadStore()
         entry.rewardLevel = fields[6].Get<uint32>();
         entry.category = Clean(fields[7].Get<std::string>());
         entry.sort = fields[8].Get<uint32>();
+        entry.parent = fields[9].Get<uint32>();
         if (entry.section < 1 || entry.section > 4)
         {
             LOG_ERROR("module", "Transmog store: entry {} has section {} (1-4); skipped.", entry.id, entry.section);
@@ -110,6 +116,29 @@ void Transmog::LoadStore()
             }
             storeEntries[it->second].items.push_back(itemId);
         } while (items->NextRow());
+    }
+
+    // S5: a variant's main entry must exist and be a main entry itself; otherwise the variant stands alone.
+    uint32 variants = 0;
+    for (StoreEntry& entry : storeEntries)
+    {
+        if (!entry.parent)
+            continue;
+        auto it = storeIndexById.find(entry.parent);
+        if (it == storeIndexById.end() || storeEntries[it->second].parent || entry.parent == entry.id)
+        {
+            LOG_ERROR("module", "Transmog store: entry {} names main entry {}, which doesn't exist or is itself a variant; shown on its own.",
+                entry.id, entry.parent);
+            entry.parent = 0;
+            continue;
+        }
+        if (entry.ensembleItem)
+        {
+            LOG_ERROR("module", "Transmog store: variant {} has Ensemble item {}; variants are bought, so it is ignored.", entry.id, entry.ensembleItem);
+            entry.ensembleItem = 0;
+        }
+        ++storeEntries[it->second].variants;
+        ++variants;
     }
 
     uint32 ensembles = 0;
@@ -160,8 +189,8 @@ void Transmog::LoadStore()
             LOG_ERROR("module", "Transmog store: entry {} ({}) has no items.", entry.id, entry.name);
     }
 
-    LOG_INFO("module", "Transmog store: {} entries, {} Ensemble items; store {}, points table '{}'.",
-        storeEntries.size(), ensembles, StoreEnable ? "on" : "off", StorePointsTable);
+    LOG_INFO("module", "Transmog store: {} entries ({} variants), {} Ensemble items; store {}, points table '{}'.",
+        storeEntries.size(), variants, ensembles, StoreEnable ? "on" : "off", StorePointsTable);
 }
 
 Transmog::StoreEntry const* Transmog::GetStoreEntry(uint32 id) const
@@ -278,7 +307,7 @@ namespace TransmogAddon
             std::string line = "StoreEntry:" + std::to_string(entry.id) + ":" + std::to_string(entry.section) + ":" +
                 std::to_string(entry.price) + ":" + std::to_string(entry.iconItem) + ":" + std::to_string(entry.rewardLevel) + ":" +
                 std::to_string(flags) + ":" + std::to_string(entry.classMask) + ":" + std::to_string(entry.armorType) + ":" +
-                std::to_string(entry.faction) + ":" + items.str() + ":" + entry.category + ":";
+                std::to_string(entry.faction) + ":" + std::to_string(entry.parent) + ":" + items.str() + ":" + entry.category + ":";
             // Keep the whole message under the 255-character chat limit (prefix + tab included).
             std::string name = entry.name;
             size_t used = std::string(PREFIX).size() + 1 + line.size();
@@ -312,7 +341,15 @@ namespace TransmogAddon
             return fail("That isn't in the transmog store.");
         if (!sTransmog->StoreEnable)
             return fail("The transmog store is closed.");
-        if (entry->section == 4)
+        // S5: a variant needs its main entry first (Rewards variants included); a main Rewards entry
+        // only comes from its Paragon reward.
+        if (entry->parent)
+        {
+            Transmog::StoreEntry const* main = sTransmog->GetStoreEntry(entry->parent);
+            if (!main || !sTransmog->StoreEntryOwned(player->GetSession()->GetAccountId(), *main))
+                return fail(entry->name + " needs " + (main ? main->name : std::string("its main set")) + " in your collection first.");
+        }
+        else if (entry->section == 4)
             return fail(entry->name + " is a Paragon reward" +
                 (entry->rewardLevel ? " (Paragon Level " + std::to_string(entry->rewardLevel) + ")." : "."));
 

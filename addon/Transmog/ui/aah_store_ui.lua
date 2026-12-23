@@ -58,6 +58,8 @@ Transmog.store = {
     selected = nil,
     filter = { class = 0, armor = 0, faction = 0, usable = false },
     hideOwned = false,
+    drill = nil,                          -- S5: id of the main entry whose colours and tiers are listed
+    rewardLevel = 0,                      -- S5: Rewards page: only this Paragon level's rewards (0 = all)
 }
 local store = Transmog.store
 local incoming
@@ -253,6 +255,7 @@ for index = 1, MAX_SECTIONS do
         store.sectionByView[store.view] = self.section
         store.page = 1
         store.selected = nil
+        store.drill = nil
         Transmog:RenderStore()
     end)
     sectionButtons[index] = button
@@ -304,6 +307,42 @@ buyButton:SetScript("OnLeave", function()
     GameTooltip:Hide()
 end)
 
+-- S5: Options (N) opens a main entry's colours and tiers; in that list the same button reads Back.
+local variantButton = track(CreateFrame("Button", "TransmogStoreVariantButton", TransmogFrame, "UIPanelButtonTemplate"))
+variantButton:SetWidth(110)
+variantButton:SetHeight(24)
+variantButton:SetPoint("RIGHT", buyButton, "LEFT", -8, 0)
+variantButton:SetText("Options")
+
+local drillText = track(TransmogFrame:CreateFontString("TransmogStoreDrillText", "ARTWORK", "GameFontNormal"))
+drillText:SetPoint("BOTTOM", TransmogFrame, "BOTTOMLEFT", 488, 58)
+drillText:SetWidth(460)
+
+-- S5: Rewards page: one button per Paragon reward level (All first), right of the section tabs.
+local MAX_REWARD_BUTTONS = 10
+local rewardButtons = {}
+for index = 1, MAX_REWARD_BUTTONS do
+    local button = track(CreateFrame("Button", "TransmogStoreReward" .. index, TransmogFrame, "UIPanelButtonTemplate"))
+    button:SetWidth(40)
+    button:SetHeight(22)
+    button:SetScript("OnClick", function(self)
+        store.rewardLevel = self.level
+        store.page = 1
+        store.selected = nil
+        store.drill = nil
+        Transmog:RenderStore()
+    end)
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(self.level == 0 and "All rewards" or ("Paragon Level " .. self.level .. " reward"), 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    rewardButtons[index] = button
+end
+
 -- Rows: icon, name, price line; lock or check on the icon.
 local rows = {}
 local function getRow(index)
@@ -353,6 +392,12 @@ local function getRow(index)
     row:SetScript("OnClick", function(self)
         Transmog:SelectStoreEntry(self.entry)
     end)
+    -- S5: double-click a main entry with variants to list them
+    row:SetScript("OnDoubleClick", function(self)
+        if self.entry and not store.drill and (self.entry.variants or 0) > 0 then
+            Transmog:OpenVariants(self.entry)
+        end
+    end)
     row:SetScript("OnEnter", function(self)
         Transmog:ShowStoreTooltip(self)
     end)
@@ -367,10 +412,11 @@ end
 -- Data
 ----------------------------------------------------------------------------------------------
 
--- StoreEntry:<id>:<section>:<price>:<icon>:<rewardLevel>:<flags>:<classMask>:<armorType>:<faction>:<items>:<category>:<name>
+-- StoreEntry:<id>:<section>:<price>:<icon>:<rewardLevel>:<flags>:<classMask>:<armorType>:<faction>:<parent>:<items>:<category>:<name>
+-- (S5: <parent> = the main entry a colour or tier variant belongs to, 0 for a main entry)
 local function parseEntry(message)
-    local id, section, price, icon, rewardLevel, flags, classMask, armorType, faction, items, category, name =
-        string.match(message, "^StoreEntry:(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):([%d,]*):([^:]*):(.*)$")
+    local id, section, price, icon, rewardLevel, flags, classMask, armorType, faction, parent, items, category, name =
+        string.match(message, "^StoreEntry:(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%d+):([%d,]*):([^:]*):(.*)$")
     if not id then
         return nil
     end
@@ -378,6 +424,7 @@ local function parseEntry(message)
         id = tonumber(id), section = tonumber(section), price = tonumber(price), iconItem = tonumber(icon),
         rewardLevel = tonumber(rewardLevel), classMask = tonumber(classMask), armorType = tonumber(armorType),
         faction = tonumber(faction), category = category, name = name, items = {},
+        parent = tonumber(parent), variants = 0,
     }
     local f = tonumber(flags)
     entry.owned = (f % 2) == 1
@@ -431,6 +478,26 @@ events:SetScript("OnEvent", function(_, event, prefix, message)
         store.entries = incoming or {}
         incoming = nil
         store.loaded = true
+        -- S5: variants per main entry, and each variant's main entry
+        local byId = {}
+        for _, entry in ipairs(store.entries) do
+            byId[entry.id] = entry
+        end
+        for _, entry in ipairs(store.entries) do
+            local main = entry.parent ~= 0 and byId[entry.parent] or nil
+            entry.main = main
+            if main then
+                main.variants = main.variants + 1
+                if not entry.owned then
+                    main.openVariants = true     -- Hide owned keeps a main entry with variants still to buy
+                end
+            elseif entry.parent ~= 0 then
+                entry.parent = 0     -- main entry not sent (other faction): shown on its own
+            end
+        end
+        if store.drill and not byId[store.drill] then
+            store.drill = nil
+        end
         cacheEntryItems()
         if store.selected then
             for _, entry in ipairs(store.entries) do
@@ -489,8 +556,22 @@ function Transmog:FilteredStore()
     local f = store.filter
     local text = self.searchText or ""
     for _, entry in ipairs(store.entries) do
-        local ok = entry.view == store.view and entry.tabSection == store.section
-        if ok and store.hideOwned and entry.owned then ok = false end
+        local ok
+        if store.drill then
+            -- S5: a main entry's own list: the main entry first, then its variants (no filters but Hide owned)
+            ok = entry.id == store.drill or entry.parent == store.drill
+            if ok and entry.id ~= store.drill and store.hideOwned and entry.owned then ok = false end
+            if ok then
+                table.insert(out, entry)
+            end
+            ok = false
+        else
+            ok = entry.view == store.view and entry.tabSection == store.section
+            -- variants stay under their main entry, except in search results
+            if ok and entry.parent ~= 0 and text == "" then ok = false end
+            if ok and store.view == 'rewards' and store.rewardLevel ~= 0 and entry.rewardLevel ~= store.rewardLevel then ok = false end
+        end
+        if ok and store.hideOwned and entry.owned and not entry.openVariants then ok = false end
         if ok and f.usable and not entry.usable then ok = false end
         if ok and f.class ~= 0 and entry.classMask ~= 0 and band(entry.classMask, f.class) == 0 then ok = false end
         if ok and f.armor ~= 0 and entry.armorType ~= f.armor then ok = false end
@@ -565,24 +646,34 @@ local function entryIcon(entry)
     return icon or "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
+local function variantNote(entry)
+    if not store.drill and (entry.variants or 0) > 0 then
+        return "  |cffaaaaaa+" .. entry.variants .. (entry.variants == 1 and " option|r" or " options|r")
+    end
+    return ""
+end
+
 local function priceLine(entry)
     if entry.owned then
-        return entry.section == 4 and "|cff20ff20Claimed|r" or "|cff20ff20Owned|r"
+        return (entry.section == 4 and entry.parent == 0 and "|cff20ff20Claimed|r" or "|cff20ff20Owned|r") .. variantNote(entry)
     end
-    if entry.section == 4 then
+    if entry.main and not entry.main.owned then
+        return "|cff808080Needs the main set first|r"
+    end
+    if entry.section == 4 and entry.parent == 0 then
         if entry.rewardLevel > 0 then
-            return "|cffffd100Paragon Level " .. entry.rewardLevel .. " reward|r"
+            return "|cffffd100Paragon Level " .. entry.rewardLevel .. " reward|r" .. variantNote(entry)
         end
-        return "|cffffd100Paragon reward|r"
+        return "|cffffd100Paragon reward|r" .. variantNote(entry)
     end
     if not store.hasPoints then
         return "|cff808080Requires Paragon|r"
     end
     local text = entry.price .. (entry.price == 1 and " point" or " points")
     if entry.price > store.balance then
-        return "|cffff4040" .. text .. "|r"
+        return "|cffff4040" .. text .. "|r" .. variantNote(entry)
     end
-    return "|cffffffff" .. text .. "|r"
+    return "|cffffffff" .. text .. "|r" .. variantNote(entry)
 end
 
 function Transmog:HideStore()
@@ -630,6 +721,8 @@ function Transmog:UpdateStoreFooter()
         hint = "The store is closed."
     elseif not entry then
         hint = "Select an entry."
+    elseif entry.main and not entry.main.owned then
+        hint = "Needs " .. entry.main.name .. " in your collection first."
     elseif not store.hasPoints then
         hint = "Requires Paragon."
     elseif entry.price > store.balance then
@@ -644,13 +737,59 @@ function Transmog:UpdateStoreFooter()
     else
         buyButton:Disable()
     end
-    -- Rewards not claimed yet have no button: only their Paragon reward unlocks them.
-    if store.view == 'rewards' and not (entry and entry.owned) then
+    -- Rewards not claimed yet have no button: only their Paragon reward unlocks them. S5: their
+    -- variants (colours and tiers) are bought like store entries.
+    if store.view == 'rewards' and not (entry and (entry.owned or entry.parent ~= 0)) then
         buyButton:Hide()
     else
         buyButton:Show()
     end
+
+    -- S5: Options (N) for a selected main entry with variants; Back in a variant list.
+    if store.drill then
+        variantButton:SetText("Back")
+        variantButton:Show()
+        local main
+        for _, e in ipairs(store.entries) do
+            if e.id == store.drill then main = e end
+        end
+        drillText:SetText(main and (main.name .. ": colours and tiers") or "")
+        drillText:Show()
+    elseif entry and entry.parent == 0 and (entry.variants or 0) > 0 then
+        variantButton:SetText("Options (" .. entry.variants .. ")")
+        variantButton:Show()
+        drillText:Hide()
+    else
+        variantButton:Hide()
+        drillText:Hide()
+    end
 end
+
+function Transmog:OpenVariants(entry)
+    store.drill = entry.id
+    store.page = 1
+    store.selected = entry
+    self:RenderStore()
+end
+
+variantButton:SetScript("OnClick", function(self)
+    if store.drill then
+        local back = store.drill
+        store.drill = nil
+        store.page = 1
+        for _, e in ipairs(store.entries) do
+            if e.id == back then store.selected = e end
+        end
+        -- back to the page the main entry is on
+        local list = Transmog:FilteredStore()
+        for index, e in ipairs(list) do
+            if e.id == back then store.page = math.ceil(index / PER_PAGE) end
+        end
+        Transmog:RenderStore()
+    elseif store.selected then
+        Transmog:OpenVariants(store.selected)
+    end
+end)
 
 function Transmog:RenderStore()
     if self.tab ~= 'store' then
@@ -670,12 +809,51 @@ function Transmog:RenderStore()
     ownedBox:SetChecked(store.hideOwned)
     filterButton:SetText(filtersActive() and "Filters *" or "Filters")
     local sections = SECTIONS[store.view]
+    local lastTab
     for index, button in ipairs(sectionButtons) do
         local section = sections[index]
         if section then
+            lastTab = button
             button.section = section.id
             button.label = section.label
             styleSectionTab(button, button.section == store.section)
+            button:Show()
+        else
+            button:Hide()
+        end
+    end
+
+    -- S5: Paragon level buttons on the Rewards page (levels that have a reward entry on this tab)
+    local levels, seen = {}, {}
+    if store.view == 'rewards' and not store.drill then
+        for _, entry in ipairs(store.entries) do
+            if entry.view == 'rewards' and entry.tabSection == store.section and entry.parent == 0
+                and entry.rewardLevel > 0 and not seen[entry.rewardLevel] then
+                seen[entry.rewardLevel] = true
+                table.insert(levels, entry.rewardLevel)
+            end
+        end
+        table.sort(levels)
+        if store.rewardLevel ~= 0 and not seen[store.rewardLevel] then
+            store.rewardLevel = 0
+        end
+    end
+    for index, button in ipairs(rewardButtons) do
+        local level = (index == 1) and 0 or levels[index - 1]
+        if #levels > 1 and level and lastTab then
+            button.level = level
+            button:SetText(level == 0 and "All" or ("P" .. level))
+            button:ClearAllPoints()
+            if index == 1 then
+                button:SetPoint("LEFT", lastTab, "RIGHT", 12, 0)
+            else
+                button:SetPoint("LEFT", rewardButtons[index - 1], "RIGHT", 2, 0)
+            end
+            if store.rewardLevel == level then
+                button:LockHighlight()
+            else
+                button:UnlockHighlight()
+            end
             button:Show()
         else
             button:Hide()
@@ -702,6 +880,7 @@ function Transmog:RenderStore()
         local entry = store.open and list[first + i] or nil
         if entry then
             local col = math.floor((i - 1) / ROWS_PER_COLUMN)
+            -- S5: the main entry heads its own variant list in gold
             local line = (i - 1) % ROWS_PER_COLUMN
             row:ClearAllPoints()
             row:SetPoint("TOPLEFT", TransmogFrame, "TOPLEFT", 262 + col * (ROW_WIDTH + 10), -112 - line * ROW_HEIGHT)
@@ -712,7 +891,11 @@ function Transmog:RenderStore()
             else
                 row.icon:SetVertexColor(0.9, 0.35, 0.35)
             end
-            row.name:SetText(entry.name)
+            if store.drill and entry.id == store.drill then
+                row.name:SetText("|cffffd100" .. entry.name .. "|r")
+            else
+                row.name:SetText(entry.name)
+            end
             row.sub:SetText(priceLine(entry))
             if entry.owned then
                 row.check:Show()
@@ -797,7 +980,15 @@ function Transmog:ShowStoreTooltip(row)
         end
         GameTooltip:AddLine("Classes: " .. table.concat(names, ", "), 1, 1, 1, true)
     end
-    if entry.section == 4 then
+    if entry.main then
+        GameTooltip:AddLine("Option of " .. entry.main.name .. ".", 1, 0.82, 0, true)
+        if not entry.main.owned and not entry.owned then
+            GameTooltip:AddLine("Needs " .. entry.main.name .. " in your collection first.", 1, 0.3, 0.3, true)
+        end
+    elseif (entry.variants or 0) > 0 then
+        GameTooltip:AddLine(entry.variants .. " more colours or tiers: Options, or double-click.", 1, 0.82, 0, true)
+    end
+    if entry.section == 4 and entry.parent == 0 then
         if entry.rewardLevel > 0 then
             GameTooltip:AddLine("Unlocked by the Paragon Level " .. entry.rewardLevel .. " reward.", 0.2, 1, 0.2, true)
         else
@@ -805,8 +996,8 @@ function Transmog:ShowStoreTooltip(row)
         end
     end
     if entry.owned then
-        GameTooltip:AddLine(entry.section == 4 and "Claimed: in your collection." or "In your collection.", 0.2, 1, 0.2)
-    elseif entry.section ~= 4 then
+        GameTooltip:AddLine((entry.section == 4 and entry.parent == 0) and "Claimed: in your collection." or "In your collection.", 0.2, 1, 0.2)
+    elseif entry.section ~= 4 or entry.parent ~= 0 then
         GameTooltip:AddLine("Price: " .. entry.price .. " transmog point" .. (entry.price == 1 and "" or "s"), 1, 1, 1)
     end
     if not entry.usable then
@@ -865,6 +1056,7 @@ function Transmog_switchTab(to)
             store.section = store.sectionByView[to] or 1
             store.page = 1
             store.selected = nil
+            store.drill = nil
         end
         Transmog.tab = 'store'
         Transmog:hideItems(true)
@@ -916,6 +1108,9 @@ local previousFiltersChanged = Transmog.FiltersChanged
 function Transmog:FiltersChanged()
     if self.tab == 'store' then
         store.page = 1
+        if (self.searchText or "") ~= "" then
+            store.drill = nil
+        end
         if TransmogFrame:IsShown() then
             self:RenderStore()
         end

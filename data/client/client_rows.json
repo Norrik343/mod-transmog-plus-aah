@@ -18,6 +18,54 @@
    "icon": "inv_plate_raidpaladint2_d_01_chest"
   },
   {
+   "id": 899002,
+   "new": {
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "inv_bracer_plate_raiddeathknight_i_01"
+  },
+  {
+   "id": 899003,
+   "new": {
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "inv_chest_plate_raidwarrior_r_01"
+  },
+  {
+   "id": 899004,
+   "new": {
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
    "id": 900001,
    "copy": 7712,
    "icon": "INV_Helmet_03",
@@ -7859,6 +7907,6969 @@
     ]
    },
    "icon": "inv_boot_leatherraidrogue_i_01"
+  },
+  {
+   "id": 901000,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_b_01_gold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901001,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_b_01_gold",
+    "modelR": "shoulder_plate_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_b_01_gold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901002,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_b_01_gold_sleeve_au",
+     "plate_warfrontsalliance_b_01_gold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_b_01_gold_chest_tu",
+     "plate_warfrontsalliance_b_01_gold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901003,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901004,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_gold_glove_al",
+     "plate_warfrontsalliance_b_01_gold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901005,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_gold_belt_tl",
+     "plate_warfrontsalliance_b_01_gold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901006,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_gold_pant_lu",
+     "plate_warfrontsalliance_b_01_gold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901007,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_gold_boot_ll",
+     "plate_warfrontsalliance_b_01_gold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901008,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_b_01_darkgold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    306
+   ]
+  },
+  {
+   "id": 901009,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_b_01_darkgold",
+    "modelR": "shoulder_plate_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_b_01_darkgold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901010,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_b_01_darkgold_sleeve_au",
+     "plate_warfrontsalliance_b_01_darkgold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_chest_tu",
+     "plate_warfrontsalliance_b_01_darkgold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901011,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901012,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_glove_al",
+     "plate_warfrontsalliance_b_01_darkgold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901013,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_belt_tl",
+     "plate_warfrontsalliance_b_01_darkgold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901014,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_pant_lu",
+     "plate_warfrontsalliance_b_01_darkgold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901015,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_boot_ll",
+     "plate_warfrontsalliance_b_01_darkgold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901016,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    306
+   ]
+  },
+  {
+   "id": 901017,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_b_01_silver",
+    "modelR": "shoulder_plate_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901018,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_b_01_silver_sleeve_au",
+     "plate_warfrontsalliance_b_01_silver_sleeve_al",
+     "",
+     "plate_warfrontsalliance_b_01_silver_chest_tu",
+     "plate_warfrontsalliance_b_01_silver_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901019,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_silver_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901020,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_b_01_silver_glove_al",
+     "plate_warfrontsalliance_b_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901021,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_silver_belt_tl",
+     "plate_warfrontsalliance_b_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901022,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_silver_pant_lu",
+     "plate_warfrontsalliance_b_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901023,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_silver_boot_ll",
+     "plate_warfrontsalliance_b_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901024,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 8,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_c_01gold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    248
+   ]
+  },
+  {
+   "id": 901025,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_c_01_gold",
+    "modelR": "shoulder_plate_warfrontsalliance_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_c_01_gold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901026,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_c_01_gold_sleeve_au",
+     "plate_warfrontsalliance_c_01_gold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_c_01_gold_chest_tu",
+     "plate_warfrontsalliance_c_01_gold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901027,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901028,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_gold_glove_al",
+     "plate_warfrontsalliance_c_01_gold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901029,
+   "new": {
+    "geosets": [
+     0,
+     1,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_gold_belt_tl",
+     "plate_warfrontsalliance_c_01_gold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901030,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_gold_pant_lu",
+     "plate_warfrontsalliance_c_01_gold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901031,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_gold_boot_ll",
+     "plate_warfrontsalliance_c_01_gold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901032,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_c_01_darkgold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901033,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_c_01_darkgold",
+    "modelR": "shoulder_plate_warfrontsalliance_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_c_01_darkgold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901034,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "plate_warfrontsalliance_c_01_darkgold_sleeve_au",
+     "plate_warfrontsalliance_c_01_darkgold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_chest_tu",
+     "plate_warfrontsalliance_c_01_darkgold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901035,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901036,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_glove_al",
+     "plate_warfrontsalliance_c_01_darkgold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901037,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_belt_tl",
+     "plate_warfrontsalliance_c_01_darkgold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901038,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 7,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_pant_lu",
+     "plate_warfrontsalliance_c_01_darkgold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901039,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_darkgold_boot_ll",
+     "plate_warfrontsalliance_c_01_darkgold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901040,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 8,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_c_01silver"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    248
+   ]
+  },
+  {
+   "id": 901041,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_c_01_silver",
+    "modelR": "shoulder_plate_warfrontsalliance_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_c_01_silver"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901042,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "plate_warfrontsalliance_c_01_silver_sleeve_au",
+     "plate_warfrontsalliance_c_01_silver_sleeve_al",
+     "",
+     "plate_warfrontsalliance_c_01_silver_chest_tu",
+     "plate_warfrontsalliance_c_01_silver_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901043,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_silver_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901044,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_c_01_silver_glove_al",
+     "plate_warfrontsalliance_c_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901045,
+   "new": {
+    "geosets": [
+     0,
+     1,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_silver_belt_tl",
+     "plate_warfrontsalliance_c_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901046,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_silver_pant_lu",
+     "plate_warfrontsalliance_c_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901047,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_c_01_silver_boot_ll",
+     "plate_warfrontsalliance_c_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901048,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_d_01_gold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    285,
+    285
+   ]
+  },
+  {
+   "id": 901049,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_d_01_gold",
+    "modelR": "shoulder_plate_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_d_01_gold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901050,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_d_01_gold_sleeve_au",
+     "plate_warfrontsalliance_d_01_gold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_d_01_gold_chest_tu",
+     "plate_warfrontsalliance_d_01_gold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901051,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901052,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_gold_glove_al",
+     "plate_warfrontsalliance_d_01_gold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901053,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_gold_belt_tl",
+     "plate_warfrontsalliance_d_01_gold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901054,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_gold_pant_lu",
+     "plate_warfrontsalliance_d_01_gold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901055,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_gold_boot_ll",
+     "plate_warfrontsalliance_b_01_gold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901056,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_d_01_darkgold"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    248
+   ]
+  },
+  {
+   "id": 901057,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_d_01_darkgold",
+    "modelR": "shoulder_plate_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_d_01_darkgold"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901058,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontsalliance_d_01_darkgold_sleeve_au",
+     "plate_warfrontsalliance_d_01_darkgold_sleeve_al",
+     "",
+     "plate_warfrontsalliance_d_01_darkgold_chest_tu",
+     "plate_warfrontsalliance_d_01_darkgold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901059,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_darkgold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901060,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_darkgold_glove_al",
+     "plate_warfrontsalliance_d_01_darkgold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901061,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 2097664,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_darkgold_belt_tl",
+     "plate_warfrontsalliance_d_01_darkgold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901062,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_darkgold_pant_lu",
+     "plate_warfrontsalliance_d_01_darkgold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901063,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_darkgold_boot_ll",
+     "plate_warfrontsalliance_b_01_darkgold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901064,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontsalliance_d_01_silver"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    285,
+    285
+   ]
+  },
+  {
+   "id": 901065,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontsalliance_d_01_silver",
+    "modelR": "shoulder_plate_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontsalliance_d_01_silver"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901066,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "plate_warfrontsalliance_d_01_silver_sleeve_au",
+     "plate_warfrontsalliance_d_01_silver_sleeve_al",
+     "",
+     "plate_warfrontsalliance_d_01_silver_chest_tu",
+     "plate_warfrontsalliance_d_01_silver_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901067,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_silver_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901068,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "plate_warfrontsalliance_d_01_silver_glove_al",
+     "plate_warfrontsalliance_d_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901069,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_silver_belt_tl",
+     "plate_warfrontsalliance_d_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901070,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_d_01_silver_pant_lu",
+     "plate_warfrontsalliance_d_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901071,
+   "new": {
+    "geosets": [
+     4,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontsalliance_b_01_silver_boot_ll",
+     "plate_warfrontsalliance_b_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901072,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_b_01_blue"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901073,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontsalliance_b_01_blue",
+    "modelR": "shoulder_mail_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontsalliance_b_01_blue"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901074,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontsalliance_b_01_blue_sleeve_au",
+     "mail_warfrontsalliance_b_01_blue_sleeve_al",
+     "",
+     "mail_warfrontsalliance_b_01_blue_chest_tu",
+     "mail_warfrontsalliance_b_01_blue_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901075,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_blue_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901076,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_blue_glove_al",
+     "mail_warfrontsalliance_b_01_blue_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901077,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_blue_belt_tl",
+     "mail_warfrontsalliance_b_01_blue_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901078,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_blue_pant_lu",
+     "mail_warfrontsalliance_b_01_blue_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901079,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_blue_boot_ll",
+     "mail_warfrontsalliance_b_01_blue_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901080,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_b_01_copper"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901081,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontsalliance_b_01_copper",
+    "modelR": "shoulder_mail_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontsalliance_b_01_copper"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901082,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontsalliance_b_01_copper_sleeve_au",
+     "mail_warfrontsalliance_b_01_copper_sleeve_al",
+     "",
+     "mail_warfrontsalliance_b_01_copper_chest_tu",
+     "mail_warfrontsalliance_b_01_copper_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901083,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_copper_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901084,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_copper_glove_al",
+     "mail_warfrontsalliance_b_01_copper_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901085,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_copper_belt_tl",
+     "mail_warfrontsalliance_b_01_copper_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901086,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_copper_pant_lu",
+     "mail_warfrontsalliance_b_01_copper_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901087,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_copper_boot_ll",
+     "mail_warfrontsalliance_b_01_copper_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901088,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901089,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontsalliance_b_01_silver",
+    "modelR": "shoulder_mail_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901090,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontsalliance_b_01_silver_sleeve_au",
+     "mail_warfrontsalliance_b_01_silver_sleeve_al",
+     "",
+     "mail_warfrontsalliance_b_01_silver_chest_tu",
+     "mail_warfrontsalliance_b_01_silver_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901091,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_silver_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901092,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontsalliance_b_01_silver_glove_al",
+     "mail_warfrontsalliance_b_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901093,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_silver_belt_tl",
+     "mail_warfrontsalliance_b_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901094,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_silver_pant_lu",
+     "mail_warfrontsalliance_b_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901095,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontsalliance_b_01_silver_boot_ll",
+     "mail_warfrontsalliance_b_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901096,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_c_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_c_01_copper"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901097,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_d_01_blue"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901098,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontsalliance_d_01_blue",
+    "modelR": "shoulder_mail_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontsalliance_d_01_blue"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901099,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_mail_warfrontsalliance_d_01_copper"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901100,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontsalliance_d_01_copper",
+    "modelR": "shoulder_mail_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontsalliance_d_01_copper"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901101,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontsalliance_b_01_bronze"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901102,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_b_01_bronze",
+    "modelR": "shoulder_leather_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_b_01_bronze"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901103,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontsalliance_01_bronze_sleeve_au",
+     "leather_warfrontsalliance_01_bronze_sleeve_al",
+     "",
+     "leather_warfrontsalliance_01_bronze_chest_tu",
+     "leather_warfrontsalliance_01_bronze_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901104,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_bronze_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901105,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_bronze_glove_al",
+     "leather_warfrontsalliance_01_bronze_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901106,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_bronze_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901107,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_bronze_pant_lu",
+     "leather_warfrontsalliance_01_bronze_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901108,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_bronze_boot_ll",
+     "leather_warfrontsalliance_01_bronze_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901109,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontsalliance_b_01_gold"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901110,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_b_01_gold",
+    "modelR": "shoulder_leather_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_b_01_gold"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901111,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontsalliance_01_gold_sleeve_au",
+     "leather_warfrontsalliance_01_gold_sleeve_al",
+     "",
+     "leather_warfrontsalliance_01_gold_chest_tu",
+     "leather_warfrontsalliance_01_gold_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901112,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901113,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_gold_glove_al",
+     "leather_warfrontsalliance_01_gold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901114,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_gold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901115,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_gold_pant_lu",
+     "leather_warfrontsalliance_01_gold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901116,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_gold_boot_ll",
+     "leather_warfrontsalliance_01_gold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901117,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontsalliance_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901118,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_b_01_silver",
+    "modelR": "shoulder_leather_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901119,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontsalliance_01_silver_sleeve_au",
+     "leather_warfrontsalliance_01_silver_sleeve_al",
+     "",
+     "leather_warfrontsalliance_01_silver_chest_tu",
+     "leather_warfrontsalliance_01_silver_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901120,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_silver_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901121,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontsalliance_01_silver_glove_al",
+     "leather_warfrontsalliance_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901122,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901123,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_silver_pant_lu",
+     "leather_warfrontsalliance_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901124,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontsalliance_01_silver_boot_ll",
+     "leather_warfrontsalliance_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901125,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_c_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_c_01_gold",
+    "modelR": "shoulder_leather_warfrontsalliance_c_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_c_01_gold"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901126,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_leather_warfrontsalliance_d_01_bronze"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901127,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_d_01_bronze",
+    "modelR": "shoulder_leather_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_d_01_bronze"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901128,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontsalliance_d_01.mdx",
+    "modelTexL": "helm_leather_warfrontsalliance_d_01_gold"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901129,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "leather_warfrontsalliance_d_01_gold",
+    "modelR": "shoulder_leather_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "leather_warfrontsalliance_d_01_gold"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901130,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_b_01_gold",
+    "modelR": "shoulder_cloth_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_b_01_gold"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901131,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontsalliance_c_01_gold_sleeve_au",
+     "cloth_warfrontsalliance_c_01_gold_sleeve_al",
+     "",
+     "cloth_warfrontsalliance_c_01_gold_chest_tu",
+     "cloth_warfrontsalliance_c_01_gold_chest_tl",
+     "cloth_warfrontsalliance_c_01_gold_robe_lu",
+     "cloth_warfrontsalliance_c_01_gold_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901132,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901133,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_gold_glove_al",
+     "cloth_warfrontsalliance_c_01_gold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901134,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_gold_belt_tl",
+     "cloth_warfrontsalliance_c_01_gold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901135,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_gold_pant_lu",
+     "cloth_warfrontsalliance_c_01_gold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901136,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_gold_boot_ll",
+     "cloth_warfrontsalliance_c_01_gold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901137,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_b_01_darkgold",
+    "modelR": "shoulder_cloth_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_b_01_darkgold"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901138,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontsalliance_c_01_darkgold_sleeve_au",
+     "cloth_warfrontsalliance_c_01_darkgold_sleeve_al",
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_chest_tu",
+     "cloth_warfrontsalliance_c_01_darkgold_chest_tl",
+     "cloth_warfrontsalliance_c_01_darkgold_robe_lu",
+     "cloth_warfrontsalliance_c_01_darkgold_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901139,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901140,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_glove_al",
+     "cloth_warfrontsalliance_c_01_darkgold_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901141,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_belt_tl",
+     "cloth_warfrontsalliance_c_01_darkgold_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901142,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_pant_lu",
+     "cloth_warfrontsalliance_c_01_darkgold_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901143,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_darkgold_boot_ll",
+     "cloth_warfrontsalliance_c_01_darkgold_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901144,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_b_01_silver",
+    "modelR": "shoulder_cloth_warfrontsalliance_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_b_01_silver"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901145,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontsalliance_c_01_silver_sleeve_au",
+     "cloth_warfrontsalliance_c_01_silver_sleeve_al",
+     "",
+     "cloth_warfrontsalliance_c_01_silver_chest_tu",
+     "cloth_warfrontsalliance_c_01_silver_chest_tl",
+     "cloth_warfrontsalliance_c_01_silver_robe_lu",
+     "cloth_warfrontsalliance_c_01_silver_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901146,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_gold_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901147,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontsalliance_c_01_silver_glove_al",
+     "cloth_warfrontsalliance_c_01_silver_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901148,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_silver_belt_tl",
+     "cloth_warfrontsalliance_c_01_silver_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901149,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_silver_pant_lu",
+     "cloth_warfrontsalliance_c_01_silver_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901150,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontsalliance_c_01_silver_boot_ll",
+     "cloth_warfrontsalliance_c_01_silver_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901151,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_c_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_c_01_gold",
+    "modelR": "shoulder_cloth_warfrontsalliance_c_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_c_01_gold"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901152,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_d_01_gold",
+    "modelR": "shoulder_cloth_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_d_01_gold"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901153,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontsalliance_d_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontsalliance_d_01_darkgold",
+    "modelR": "shoulder_cloth_warfrontsalliance_d_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontsalliance_d_01_darkgold"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901154,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_b_01red"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901155,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_b_01red",
+    "modelR": "shoulder_plate_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_b_01red"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901156,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontshorde_d_01red_sleeve_au",
+     "",
+     "",
+     "plate_warfrontshorde_d_01red_chest_tu",
+     "plate_warfrontshorde_d_01red_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901157,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01red_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901158,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01red_glove_al",
+     "plate_warfrontshorde_d_01red_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901159,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 512,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01red_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901160,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01red_pant_lu",
+     "plate_warfrontshorde_d_01red_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901161,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01red_boot_ll",
+     "plate_warfrontshorde_d_01red_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901162,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_b_01maroon"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901163,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_b_01maroon",
+    "modelR": "shoulder_plate_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_b_01maroon"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901164,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontshorde_d_01maroon_sleeve_au",
+     "",
+     "",
+     "plate_warfrontshorde_d_01maroon_chest_tu",
+     "plate_warfrontshorde_d_01maroon_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901165,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01maroon_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901166,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01maroon_glove_al",
+     "plate_warfrontshorde_d_01maroon_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901167,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01maroon_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901168,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01maroon_pant_lu",
+     "plate_warfrontshorde_d_01maroon_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901169,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01maroon_boot_ll",
+     "plate_warfrontshorde_d_01maroon_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901170,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_b_01black"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901171,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_b_01black",
+    "modelR": "shoulder_plate_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_b_01black"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901172,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "plate_warfrontshorde_d_01black_sleeve_au",
+     "",
+     "",
+     "plate_warfrontshorde_d_01black_chest_tu",
+     "plate_warfrontshorde_d_01black_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate03"
+  },
+  {
+   "id": 901173,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01black_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_14"
+  },
+  {
+   "id": 901174,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "plate_warfrontshorde_d_01black_glove_al",
+     "plate_warfrontshorde_d_01black_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_10"
+  },
+  {
+   "id": 901175,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01black_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_11"
+  },
+  {
+   "id": 901176,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01black_pant_lu",
+     "plate_warfrontshorde_d_01black_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_04"
+  },
+  {
+   "id": 901177,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "plate_warfrontshorde_d_01black_boot_ll",
+     "plate_warfrontshorde_d_01black_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Plate_03"
+  },
+  {
+   "id": 901178,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 8,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_c_01red"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    248
+   ]
+  },
+  {
+   "id": 901179,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_c_01red",
+    "modelR": "shoulder_plate_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_c_01red"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901180,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_c_01maroon"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901181,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_c_01maroon",
+    "modelR": "shoulder_plate_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_c_01maroon"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901182,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 8,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_c_01black"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    248,
+    248
+   ]
+  },
+  {
+   "id": 901183,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_c_01black",
+    "modelR": "shoulder_plate_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_c_01black"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901184,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_d_01red"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    345,
+    307
+   ]
+  },
+  {
+   "id": 901185,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_d_01red",
+    "modelR": "shoulder_plate_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_d_01red"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901186,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_d_01maroon"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901187,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_d_01maroon",
+    "modelR": "shoulder_plate_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_d_01maroon"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901188,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 9,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_plate_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_plate_warfrontshorde_d_01black"
+   },
+   "icon": "INV_Helmet_03",
+   "helmVis": [
+    345,
+    307
+   ]
+  },
+  {
+   "id": 901189,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 10,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_plate_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_plate_warfrontshorde_d_01black",
+    "modelR": "shoulder_plate_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_plate_warfrontshorde_d_01black"
+   },
+   "icon": "INV_Shoulder_01"
+  },
+  {
+   "id": 901190,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_b_01_red"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901191,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontshorde_b_01_red",
+    "modelR": "shoulder_mail_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontshorde_b_01_red"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901192,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontshorde_d_01_red_sleeve_au",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_red_chest_tu",
+     "mail_warfrontshorde_d_01_red_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901193,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_red_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901194,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_red_glove_al",
+     "mail_warfrontshorde_d_01_red_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901195,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_red_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901196,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_red_pant_lu",
+     "mail_warfrontshorde_d_01_red_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901197,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_red_boot_ll",
+     "mail_warfrontshorde_d_01_red_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901198,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_b_01_crimson"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901199,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontshorde_b_01_crimson",
+    "modelR": "shoulder_mail_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontshorde_b_01_crimson"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901200,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontshorde_d_01_crimson_sleeve_au",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_crimson_chest_tu",
+     "mail_warfrontshorde_d_01_crimson_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901201,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_crimson_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901202,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_crimson_glove_al",
+     "mail_warfrontshorde_d_01_crimson_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901203,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 512,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_crimson_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901204,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_crimson_pant_lu",
+     "mail_warfrontshorde_d_01_crimson_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901205,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_crimson_boot_ll",
+     "mail_warfrontshorde_d_01_crimson_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901206,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_b_01_dark"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901207,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontshorde_b_01_dark",
+    "modelR": "shoulder_mail_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontshorde_b_01_dark"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901208,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "mail_warfrontshorde_d_01_dark_sleeve_au",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_dark_chest_tu",
+     "mail_warfrontshorde_d_01_dark_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Chain_05"
+  },
+  {
+   "id": 901209,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_dark_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_04"
+  },
+  {
+   "id": 901210,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "mail_warfrontshorde_d_01_dark_glove_al",
+     "mail_warfrontshorde_d_01_dark_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_04"
+  },
+  {
+   "id": 901211,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_dark_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_04"
+  },
+  {
+   "id": 901212,
+   "new": {
+    "geosets": [
+     3,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_dark_pant_lu",
+     "mail_warfrontshorde_d_01_dark_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_03"
+  },
+  {
+   "id": 901213,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "mail_warfrontshorde_d_01_dark_boot_ll",
+     "mail_warfrontshorde_d_01_dark_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Chain_08"
+  },
+  {
+   "id": 901214,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_c_01_crimson"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901215,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_d_01_red"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901216,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontshorde_d_01_red",
+    "modelR": "shoulder_mail_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontshorde_d_01_red"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901217,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_mail_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_mail_warfrontshorde_d_01_crimson"
+   },
+   "icon": "INV_Helmet_04",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901218,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_mail_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_mail_warfrontshorde_d_01_crimson",
+    "modelR": "shoulder_mail_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_mail_warfrontshorde_d_01_crimson"
+   },
+   "icon": "INV_Shoulder_10"
+  },
+  {
+   "id": 901219,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_b_01red"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    247,
+    369
+   ]
+  },
+  {
+   "id": 901220,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_b_01red",
+    "modelR": "shoulder_leather_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_b_01red"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901221,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontshorde_d_01red_sleeve_au",
+     "leather_warfrontshorde_d_01red_sleeve_al",
+     "",
+     "leather_warfrontshorde_d_01red_chest_tu",
+     "leather_warfrontshorde_d_01red_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901222,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01red_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901223,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01red_glove_al",
+     "leather_warfrontshorde_d_01red_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901224,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 512,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01red_belt_tl",
+     "leather_warfrontshorde_d_01red_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901225,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01red_pant_lu",
+     "leather_warfrontshorde_d_01red_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901226,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01red_boot_ll",
+     "leather_warfrontshorde_d_01red_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901227,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_b_01maroon"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    247,
+    369
+   ]
+  },
+  {
+   "id": 901228,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_b_01maroon",
+    "modelR": "shoulder_leather_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_b_01maroon"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901229,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontshorde_d_01maroon_sleeve_au",
+     "leather_warfrontshorde_d_01maroon_sleeve_al",
+     "",
+     "leather_warfrontshorde_d_01maroon_chest_tu",
+     "leather_warfrontshorde_d_01maroon_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901230,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01maroon_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901231,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01maroon_glove_al",
+     "leather_warfrontshorde_d_01maroon_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901232,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 512,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01maroon_belt_tl",
+     "leather_warfrontshorde_d_01maroon_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901233,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01maroon_pant_lu",
+     "leather_warfrontshorde_d_01maroon_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901234,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01maroon_boot_ll",
+     "leather_warfrontshorde_d_01maroon_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901235,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_b_01black"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    247,
+    369
+   ]
+  },
+  {
+   "id": 901236,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_b_01black",
+    "modelR": "shoulder_leather_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_b_01black"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901237,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "leather_warfrontshorde_d_01black_sleeve_au",
+     "leather_warfrontshorde_d_01black_sleeve_al",
+     "",
+     "leather_warfrontshorde_d_01black_chest_tu",
+     "leather_warfrontshorde_d_01black_chest_tl",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Leather_04"
+  },
+  {
+   "id": 901238,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01black_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_07"
+  },
+  {
+   "id": 901239,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "leather_warfrontshorde_d_01black_glove_al",
+     "leather_warfrontshorde_d_01black_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901240,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01black_belt_tl",
+     "leather_warfrontshorde_d_01black_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_06"
+  },
+  {
+   "id": 901241,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01black_pant_lu",
+     "leather_warfrontshorde_d_01black_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_06"
+  },
+  {
+   "id": 901242,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "leather_warfrontshorde_d_01black_boot_ll",
+     "leather_warfrontshorde_d_01black_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_Wolf"
+  },
+  {
+   "id": 901243,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_c_01red"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901244,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_c_01red",
+    "modelR": "shoulder_leather_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_c_01red"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901245,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_c_01maroon",
+    "modelR": "shoulder_leather_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_c_01maroon"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901246,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_d_01red"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901247,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_d_01red",
+    "modelR": "shoulder_leather_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_d_01red"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901248,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_leather_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_leather_warfrontshorde_d_01maroon"
+   },
+   "icon": "INV_Helmet_19",
+   "helmVis": [
+    248,
+    306
+   ]
+  },
+  {
+   "id": 901249,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_leather_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_leather_warfrontshorde_d_01maroon",
+    "modelR": "shoulder_leather_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_leather_warfrontshorde_d_01maroon"
+   },
+   "icon": "INV_Shoulder_13"
+  },
+  {
+   "id": 901250,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_b_01_brown"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    245,
+    245
+   ]
+  },
+  {
+   "id": 901251,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_b_01_brown",
+    "modelR": "shoulder_cloth_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_b_01_brown"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901252,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontshorde_d_01_brown_sleeve_au",
+     "cloth_warfrontshorde_d_01_brown_sleeve_al",
+     "",
+     "cloth_warfrontshorde_d_01_brown_chest_tu",
+     "cloth_warfrontshorde_d_01_brown_chest_tl",
+     "cloth_warfrontshorde_d_01_brown_robe_lu",
+     "cloth_warfrontshorde_d_01_brown_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901253,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_brown_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901254,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_brown_glove_al",
+     "cloth_warfrontshorde_d_01_brown_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901255,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_brown_belt_tl",
+     "cloth_warfrontshorde_d_01_brown_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901256,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_brown_pant_lu",
+     "cloth_warfrontshorde_d_01_brown_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901257,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_brown_boot_ll",
+     "cloth_warfrontshorde_d_01_brown_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901258,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_b_01_darkgreen"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    245,
+    245
+   ]
+  },
+  {
+   "id": 901259,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_b_01_darkgreen",
+    "modelR": "shoulder_cloth_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_b_01_darkgreen"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901260,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontshorde_d_01_darkgreen_sleeve_au",
+     "cloth_warfrontshorde_d_01_darkgreen_sleeve_al",
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_chest_tu",
+     "cloth_warfrontshorde_d_01_darkgreen_chest_tl",
+     "cloth_warfrontshorde_d_01_darkgreen_robe_lu",
+     "cloth_warfrontshorde_d_01_darkgreen_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901261,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901262,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_glove_al",
+     "cloth_warfrontshorde_d_01_darkgreen_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901263,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_belt_tl",
+     "cloth_warfrontshorde_d_01_darkgreen_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901264,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_pant_lu",
+     "cloth_warfrontshorde_d_01_darkgreen_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901265,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_darkgreen_boot_ll",
+     "cloth_warfrontshorde_d_01_darkgreen_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901266,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_b_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_b_01_red"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    245,
+    245
+   ]
+  },
+  {
+   "id": 901267,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_b_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_b_01_red",
+    "modelR": "shoulder_cloth_warfrontshorde_b_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_b_01_red"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901268,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     1
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "cloth_warfrontshorde_d_01_red_sleeve_au",
+     "cloth_warfrontshorde_d_01_red_sleeve_al",
+     "",
+     "cloth_warfrontshorde_d_01_red_chest_tu",
+     "cloth_warfrontshorde_d_01_red_chest_tl",
+     "cloth_warfrontshorde_d_01_red_robe_lu",
+     "cloth_warfrontshorde_d_01_red_robe_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Chest_Plate11"
+  },
+  {
+   "id": 901269,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_red_bracer_al",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Bracer_18"
+  },
+  {
+   "id": 901270,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "cloth_warfrontshorde_d_01_red_glove_al",
+     "cloth_warfrontshorde_d_01_red_glove_ha",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Gauntlets_05"
+  },
+  {
+   "id": 901271,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_red_belt_tl",
+     "cloth_warfrontshorde_d_01_red_belt_lu",
+     "",
+     ""
+    ]
+   },
+   "icon": "INV_Belt_07"
+  },
+  {
+   "id": 901272,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_red_pant_lu",
+     "cloth_warfrontshorde_d_01_red_pant_ll",
+     ""
+    ]
+   },
+   "icon": "INV_Pants_01"
+  },
+  {
+   "id": 901273,
+   "new": {
+    "geosets": [
+     1,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "cloth_warfrontshorde_d_01_red_boot_ll",
+     "cloth_warfrontshorde_d_01_red_boot_fo"
+    ]
+   },
+   "icon": "INV_Boots_08"
+  },
+  {
+   "id": 901274,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_c_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_c_01_brown"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901275,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_c_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_c_01_brown",
+    "modelR": "shoulder_cloth_warfrontshorde_c_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_c_01_brown"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901276,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_d_01_brown"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901277,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_d_01_brown",
+    "modelR": "shoulder_cloth_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_d_01_brown"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901278,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_cloth_warfrontshorde_d_01.mdx",
+    "modelTexL": "helm_cloth_warfrontshorde_d_01_red"
+   },
+   "icon": "INV_Helmet_24",
+   "helmVis": [
+    246,
+    307
+   ]
+  },
+  {
+   "id": 901279,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 0,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "shoulder_cloth_warfrontshorde_d_01_l.mdx",
+    "modelTexL": "shoulder_cloth_warfrontshorde_d_01_red",
+    "modelR": "shoulder_cloth_warfrontshorde_d_01_r.mdx",
+    "modelTexR": "shoulder_cloth_warfrontshorde_d_01_red"
+   },
+   "icon": "INV_Shoulder_25"
+  },
+  {
+   "id": 901280,
+   "new": {
+    "geosets": [
+     0,
+     0,
+     0
+    ],
+    "flags": 0,
+    "groupSound": 11,
+    "textures": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "modelL": "helm_eternalwinter_d_01.mdx",
+    "modelTexL": ""
+   },
+   "icon": "inv_helm_eternalwinter_d_01",
+   "helmVis": [
+    245,
+    245
+   ]
   }
  ],
  "items": [
@@ -8659,6 +15670,36 @@
    "sound": -1,
    "material": -1,
    "display": 899001,
+   "inventory": 0,
+   "sheath": 0
+  },
+  {
+   "id": 900002,
+   "cls": 0,
+   "subclass": 8,
+   "sound": -1,
+   "material": -1,
+   "display": 899002,
+   "inventory": 0,
+   "sheath": 0
+  },
+  {
+   "id": 900003,
+   "cls": 0,
+   "subclass": 8,
+   "sound": -1,
+   "material": -1,
+   "display": 899003,
+   "inventory": 0,
+   "sheath": 0
+  },
+  {
+   "id": 900004,
+   "cls": 0,
+   "subclass": 8,
+   "sound": -1,
+   "material": -1,
+   "display": 899004,
    "inventory": 0,
    "sheath": 0
   },
@@ -11520,6 +18561,2816 @@
    "material": 8,
    "display": 59437,
    "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902000,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901000,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902001,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901001,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902002,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901002,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902003,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901003,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902004,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901004,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902005,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901005,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902006,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901006,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902007,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901007,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902008,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901008,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902009,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901009,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902010,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901010,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902011,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901011,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902012,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901012,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902013,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901013,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902014,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901014,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902015,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901015,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902016,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901016,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902017,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901017,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902018,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901018,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902019,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901019,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902020,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901020,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902021,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901021,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902022,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901022,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902023,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901023,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902024,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901024,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902025,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901025,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902026,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901026,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902027,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901027,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902028,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901028,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902029,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901029,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902030,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901030,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902031,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901031,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902032,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901032,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902033,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901033,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902034,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901034,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902035,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901035,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902036,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901036,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902037,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901037,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902038,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901038,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902039,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901039,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902040,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901040,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902041,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901041,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902042,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901042,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902043,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901043,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902044,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901044,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902045,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901045,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902046,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901046,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902047,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901047,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902048,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901048,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902049,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901049,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902050,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901050,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902051,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901051,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902052,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901052,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902053,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901053,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902054,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901054,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902055,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901055,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902056,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901056,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902057,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901057,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902058,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901058,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902059,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901059,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902060,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901060,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902061,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901061,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902062,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901062,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902063,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901063,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902064,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901064,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902065,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901065,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902066,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901066,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902067,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901067,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902068,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901068,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902069,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901069,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902070,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901070,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902071,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901071,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902072,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901072,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902073,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901073,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902074,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901074,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902075,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901075,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902076,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901076,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902077,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901077,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902078,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901078,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902079,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901079,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902080,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901080,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902081,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901081,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902082,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901082,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902083,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901083,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902084,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901084,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902085,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901085,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902086,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901086,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902087,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901087,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902088,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901088,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902089,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901089,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902090,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901090,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902091,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901091,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902092,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901092,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902093,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901093,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902094,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901094,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902095,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901095,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902096,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901096,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902097,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901097,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902098,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901098,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902099,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901099,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902100,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901100,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902101,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901101,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902102,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901102,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902103,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901103,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902104,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901104,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902105,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901105,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902106,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901106,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902107,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901107,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902108,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901108,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902109,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901109,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902110,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901110,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902111,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901111,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902112,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901112,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902113,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901113,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902114,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901114,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902115,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901115,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902116,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901116,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902117,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901117,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902118,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901118,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902119,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901119,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902120,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901120,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902121,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901121,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902122,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901122,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902123,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901123,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902124,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901124,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902125,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901125,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902126,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901126,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902127,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901127,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902128,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901128,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902129,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901129,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902130,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901130,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902131,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901131,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902132,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901132,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902133,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901133,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902134,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901134,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902135,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901135,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902136,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901136,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902137,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901137,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902138,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901138,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902139,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901139,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902140,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901140,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902141,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901141,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902142,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901142,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902143,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901143,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902144,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901144,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902145,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901145,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902146,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901146,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902147,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901147,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902148,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901148,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902149,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901149,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902150,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901150,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902151,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901151,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902152,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901152,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902153,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901153,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902154,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901154,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902155,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901155,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902156,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901156,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902157,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901157,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902158,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901158,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902159,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901159,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902160,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901160,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902161,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901161,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902162,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901162,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902163,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901163,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902164,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901164,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902165,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901165,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902166,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901166,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902167,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901167,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902168,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901168,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902169,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901169,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902170,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901170,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902171,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901171,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902172,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901172,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902173,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901173,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902174,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901174,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902175,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901175,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902176,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901176,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902177,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901177,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902178,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901178,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902179,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901179,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902180,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901180,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902181,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901181,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902182,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901182,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902183,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901183,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902184,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901184,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902185,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901185,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902186,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901186,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902187,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901187,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902188,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901188,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902189,
+   "cls": 4,
+   "subclass": 4,
+   "sound": -1,
+   "material": 6,
+   "display": 901189,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902190,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901190,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902191,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901191,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902192,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901192,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902193,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901193,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902194,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901194,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902195,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901195,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902196,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901196,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902197,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901197,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902198,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901198,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902199,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901199,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902200,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901200,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902201,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901201,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902202,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901202,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902203,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901203,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902204,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901204,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902205,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901205,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902206,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901206,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902207,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901207,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902208,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901208,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902209,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901209,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902210,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901210,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902211,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901211,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902212,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901212,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902213,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901213,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902214,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901214,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902215,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901215,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902216,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901216,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902217,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901217,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902218,
+   "cls": 4,
+   "subclass": 3,
+   "sound": -1,
+   "material": 5,
+   "display": 901218,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902219,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901219,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902220,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901220,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902221,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901221,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902222,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901222,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902223,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901223,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902224,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901224,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902225,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901225,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902226,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901226,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902227,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901227,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902228,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901228,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902229,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901229,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902230,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901230,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902231,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901231,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902232,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901232,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902233,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901233,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902234,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901234,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902235,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901235,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902236,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901236,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902237,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901237,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902238,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901238,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902239,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901239,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902240,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901240,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902241,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901241,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902242,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901242,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902243,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901243,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902244,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901244,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902245,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901245,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902246,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901246,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902247,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901247,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902248,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901248,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902249,
+   "cls": 4,
+   "subclass": 2,
+   "sound": -1,
+   "material": 8,
+   "display": 901249,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902250,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901250,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902251,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901251,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902252,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901252,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902253,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901253,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902254,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901254,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902255,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901255,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902256,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901256,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902257,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901257,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902258,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901258,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902259,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901259,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902260,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901260,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902261,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901261,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902262,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901262,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902263,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901263,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902264,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901264,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902265,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901265,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902266,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901266,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902267,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901267,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902268,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901268,
+   "inventory": 5,
+   "sheath": 0
+  },
+  {
+   "id": 902269,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901269,
+   "inventory": 9,
+   "sheath": 0
+  },
+  {
+   "id": 902270,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901270,
+   "inventory": 10,
+   "sheath": 0
+  },
+  {
+   "id": 902271,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901271,
+   "inventory": 6,
+   "sheath": 0
+  },
+  {
+   "id": 902272,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901272,
+   "inventory": 7,
+   "sheath": 0
+  },
+  {
+   "id": 902273,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901273,
+   "inventory": 8,
+   "sheath": 0
+  },
+  {
+   "id": 902274,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901274,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902275,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901275,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902276,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901276,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902277,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901277,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902278,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901278,
+   "inventory": 1,
+   "sheath": 0
+  },
+  {
+   "id": 902279,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 7,
+   "display": 901279,
+   "inventory": 3,
+   "sheath": 0
+  },
+  {
+   "id": 902280,
+   "cls": 4,
+   "subclass": 1,
+   "sound": -1,
+   "material": 1,
+   "display": 901280,
+   "inventory": 1,
    "sheath": 0
   }
  ],
